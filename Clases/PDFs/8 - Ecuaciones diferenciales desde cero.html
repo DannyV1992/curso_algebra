@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecuaciones diferenciales desde cero</title>
+<meta name="claude:search" content="Curso interactivo en español de ecuaciones diferenciales, desde Cálculo 1 hasta sistemas, oscilaciones y un caso de inteligencia artificial. Cada lección tiene simuladores con deslizadores, pasos que se revelan, ventanas emergentes con explicaciones, glosario al tocar las palabras y cuestionarios. Diseño naranja y carbón, con modo claro y oscuro. También se puede ver como un curso en línea o un libro interactivo.">
+<style>
+:root{--bg:#FBFAF8;--fg:#262626;--mut:#6B645B;--card:#FFFFFF;--line:#E2DDD4;--or:#FF861E;--ortx:#B35A00;--tint:#FFF3E6;--tint2:#FFE8D0;--blue:#1F6FB2;--bluebg:#EAF3FB;--green:#2E7D4F;--greenbg:#E8F5EC;--red:#C0392B;--redbg:#FBECEA;--ch:#262626;--chfg:#FFFFFF;--shadow:0 6px 24px rgba(38,38,38,.12);--plotbg:#FFFFFF;--grid:#ECE8E1;--ax:#8A8379}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--fg:#ECEAE6;--mut:#A9A399;--card:#222220;--line:#3A3834;--or:#FF9A3D;--ortx:#FFA94F;--tint:#2E2418;--tint2:#3A2B18;--blue:#62AEE8;--bluebg:#1A2733;--green:#6CC48E;--greenbg:#182A20;--red:#F08A7E;--redbg:#33201D;--ch:#ECEAE6;--chfg:#171716;--shadow:0 6px 24px rgba(0,0,0,.5);--plotbg:#1C1C1A;--grid:#2C2B28;--ax:#8F897F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171716;--fg:#ECEAE6;--mut:#A9A399;--card:#222220;--line:#3A3834;--or:#FF9A3D;--ortx:#FFA94F;--tint:#2E2418;--tint2:#3A2B18;--blue:#62AEE8;--bluebg:#1A2733;--green:#6CC48E;--greenbg:#182A20;--red:#F08A7E;--redbg:#33201D;--ch:#ECEAE6;--chfg:#171716;--shadow:0 6px 24px rgba(0,0,0,.5);--plotbg:#1C1C1A;--grid:#2C2B28;--ax:#8F897F;color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.62 Arial,"Helvetica Neue",Helvetica,sans-serif;padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--ortx)}
+h1,h2,h3,h4,h5{line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0 0 12px}
+mjx-container{color:inherit}
+mjx-container[display="true"]{margin:10px 0!important;overflow-x:auto;overflow-y:hidden;max-width:100%}
+/* topbar */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--ch);color:var(--chfg)}
+.top .brand{font-weight:700;letter-spacing:.01em;font-size:15px;white-space:nowrap}
+.top .brand b{color:var(--or)}
+.top .bar{flex:1;height:6px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden;min-width:60px}
+:root[data-theme="dark"] .top .bar,.top .bar{background:rgba(128,128,128,.35)}
+.top .bar i{display:block;height:100%;width:0;background:var(--or);transition:width .4s}
+.top .pct{font-size:13px;min-width:38px;text-align:right}
+.menu{display:none;background:transparent;border:1px solid rgba(255,255,255,.4);color:inherit;border-radius:6px;padding:4px 10px}
+/* layout */
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);align-items:start}
+nav.side{position:sticky;top:46px;height:calc(100vh - 46px);overflow:auto;padding:18px 14px 30px 18px;border-right:1px solid var(--line);background:var(--card)}
+nav.side h6{margin:0 0 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+nav.side ol{list-style:none;margin:0;padding:0}
+nav.side li{margin:0}
+nav.side a{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--fg);font-size:14px;line-height:1.3}
+nav.side a:hover{background:var(--tint)}
+nav.side a.on{background:var(--tint2);font-weight:700}
+nav.side .n{flex:0 0 24px;height:24px;border-radius:50%;border:1.5px solid var(--ax);font-size:12px;display:grid;place-items:center;color:var(--mut);margin-top:-1px}
+nav.side a.done .n{background:var(--or);border-color:var(--or);color:#262626;font-weight:700}
+nav.side .sub{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+main{padding:28px max(18px,env(safe-area-inset-left,0px)) 80px max(18px,env(safe-area-inset-right,0px));min-width:0}
+.lesson{max-width:860px;margin:0 auto}
+.lhead{border-bottom:3px solid var(--or);padding-bottom:14px;margin-bottom:22px}
+.lhead .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ortx);font-weight:700;margin-bottom:6px}
+.lhead h1{font-size:clamp(26px,4.6vw,38px)}
+.lhead .meta{margin-top:8px;color:var(--mut);font-size:14px}
+.lesson h2{font-size:clamp(20px,3vw,25px);margin:34px 0 10px;padding-left:12px;border-left:6px solid var(--or)}
+.lesson h3{font-size:17px;margin:22px 0 6px;color:var(--ortx)}
+.lead{font-size:18px;color:var(--mut);line-height:1.55}
+.goals{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:0 0 18px}
+.goals b{display:block;margin-bottom:4px}
+.goals ul{margin:0;padding-left:20px}
+.lnav{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{background:var(--or);color:#262626;border:0;border-radius:10px;padding:10px 18px;font-weight:700;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.07)}
+.btn.sec{background:transparent;color:var(--fg);border:1.5px solid var(--ax)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:8px}
+.btn[disabled]{opacity:.45;cursor:default}
+/* terms, notes */
+.tip{border-bottom:2px dotted var(--or);cursor:help;font-weight:600}
+.tip:focus-visible,.mbtn:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.mbtn{background:var(--tint);border:1.5px solid var(--or);color:var(--fg);padding:3px 11px;border-radius:999px;font-size:14px;font-weight:700;margin:2px 0}
+.mbtn:hover{background:var(--tint2)}
+.mbtn::before{content:"💡 "}
+.pop{position:absolute;z-index:60;max-width:340px;background:var(--ch);color:var(--chfg);padding:12px 14px;border-radius:10px;box-shadow:var(--shadow);font-size:14px;line-height:1.5}
+.pop h5{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--or);margin-bottom:4px}
+.pop p{margin:0}
+.pop mjx-container{color:inherit}
+.nota{border-radius:12px;padding:12px 16px;margin:16px 0;border:1px solid var(--line);background:var(--card);border-left:6px solid var(--ax)}
+.nota>h5{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;color:var(--mut)}
+.nota p:last-child{margin-bottom:0}
+.nota.why{background:var(--bluebg);border-left-color:var(--blue)}.nota.why>h5{color:var(--blue)}
+.nota.warn{background:var(--redbg);border-left-color:var(--red)}.nota.warn>h5{color:var(--red)}
+.nota.key{background:var(--greenbg);border-left-color:var(--green)}.nota.key>h5{color:var(--green)}
+.nota.ia{background:var(--tint);border:1px solid var(--or);border-left:8px solid var(--or)}
+.nota.ia>h5{display:inline-block;background:var(--ch);color:var(--chfg);padding:3px 9px;border-radius:4px;margin-bottom:8px}
+details.why{margin:12px 0;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;background:var(--bluebg);padding:2px 16px}
+details.why summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--blue);list-style:none}
+details.why summary::before{content:"▸ ";}
+details.why[open] summary::before{content:"▾ "}
+details.why[open]{padding-bottom:8px}
+.eq{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--or);border-bottom:3px solid var(--or);border-radius:6px;padding:4px 12px;margin:14px 0;text-align:center}
+table.t{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+@media (max-width:640px){table.t{display:block;overflow-x:auto}}
+table.t th{background:var(--ch);color:var(--chfg);text-align:left;padding:7px 10px;white-space:nowrap}
+table.t td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--fg);display:block}
+a.mini:hover{border-color:var(--or);transform:translateY(-1px)}
+.mini .k{font-size:12px;color:var(--ortx);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.mini>b{display:block;margin:2px 0}
+.mini span.d{font-size:14px;color:var(--mut)}
+/* visualizations */
+.viz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;margin:18px 0;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.viz>.vt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ortx);font-weight:700;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.viz>.vt::before{content:"▶";font-size:10px;background:var(--or);color:#262626;border-radius:50%;width:18px;height:18px;display:grid;place-items:center}
+.viz .row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.ctl{display:flex;align-items:center;gap:8px;font-size:14px;min-width:0;flex:1 1 220px}
+.ctl .cl{flex:0 0 auto;min-width:1.6em;font-weight:700}
+.ctl input[type=range]{flex:1;min-width:90px;accent-color:var(--or);height:28px}
+.ctl output{flex:0 0 auto;min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--ortx)}
+svg.plot{width:100%;height:auto;display:block;background:var(--plotbg);border-radius:10px;border:1px solid var(--line);touch-action:none;user-select:none}
+svg.plot .grid{stroke:var(--grid);stroke-width:1}
+svg.plot .ax{stroke:var(--ax);stroke-width:1.4;fill:none}
+svg.plot .tk{fill:var(--mut);font:12px Arial,sans-serif}
+svg.plot .al{fill:var(--mut);font:12.5px Arial,sans-serif}
+svg.plot .lb{fill:var(--fg);font:bold 13px Arial,sans-serif}
+svg.plot .lb.o{fill:var(--ortx)}svg.plot .lb.b{fill:var(--blue)}svg.plot .lb.g{fill:var(--green)}svg.plot .lb.r{fill:var(--red)}svg.plot .lb.m{fill:var(--mut);font-weight:normal}
+svg.plot .cv{stroke:var(--or);stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}
+svg.plot .cv.b{stroke:var(--blue)}svg.plot .cv.g{stroke:var(--green)}svg.plot .cv.r{stroke:var(--red)}svg.plot .cv.k{stroke:var(--fg)}svg.plot .cv.m{stroke:var(--ax);stroke-width:2}
+svg.plot .cv.th{stroke-width:1.6;opacity:.55}
+svg.plot .cv.d{stroke-dasharray:7 5;stroke-width:2.2}
+svg.plot .cv.dot{stroke-dasharray:2 5;stroke-width:2.4}
+svg.plot .fill{fill:var(--or);fill-opacity:.25;stroke:var(--or);stroke-width:1}
+svg.plot .fill.b{fill:var(--blue);stroke:var(--blue)}
+svg.plot .pt{fill:var(--or);stroke:var(--plotbg);stroke-width:2}
+svg.plot .pt.b{fill:var(--blue)}svg.plot .pt.k{fill:var(--fg)}svg.plot .pt.g{fill:var(--green)}svg.plot .pt.r{fill:var(--red)}
+svg.plot .hit{cursor:crosshair}
+svg.plot .drag{cursor:grab}
+.readout{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:14px}
+.readout span{background:var(--tint);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.readout b{color:var(--ortx)}
+.readout .bad{background:var(--redbg)}.readout .bad b{color:var(--red)}
+.readout .ok{background:var(--greenbg)}.readout .ok b{color:var(--green)}
+.hint{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--ax);border-radius:10px;overflow:hidden;margin:2px 0}
+.seg button{background:transparent;border:0;padding:6px 12px;font-size:14px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--or);color:#262626;font-weight:700}
+select{font:inherit;padding:5px 8px;border-radius:8px;border:1.5px solid var(--ax);background:var(--card);color:var(--fg);max-width:100%}
+/* stepper */
+.stepper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0}
+.stepper .sh{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ortx);font-weight:700;margin-bottom:6px}
+.stepper .stp{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);animation:fi .35s}
+.stepper .stp:last-child{border-bottom:0}
+.stepper .stp.past{opacity:.62}
+.stepper .num{width:28px;height:28px;border-radius:50%;background:var(--or);color:#262626;font-weight:700;display:grid;place-items:center;font-size:14px}
+.stepper .say{margin:0 0 2px}
+.stepper .stbar{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.stepper .dots{display:flex;gap:5px;flex:1;min-width:60px}
+.stepper .dots i{height:6px;flex:1;background:var(--line);border-radius:3px}
+.stepper .dots i.on{background:var(--or)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 14px;margin:16px 0}
+.quiz .qq{padding:10px 0 4px;border-bottom:1px dashed var(--line)}
+.quiz .qq:last-of-type{border-bottom:0}
+.quiz .qt{font-weight:700;margin-bottom:8px}
+.quiz .op{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}
+.quiz .op:hover:not([disabled]){border-color:var(--or)}
+.quiz .op.ok{background:var(--greenbg);border-color:var(--green)}
+.quiz .op.no{background:var(--redbg);border-color:var(--red)}
+.quiz .fb{font-size:14.5px;margin:6px 0 4px;padding:8px 12px;border-radius:8px;background:var(--tint)}
+.quiz .score{font-weight:700;margin-top:10px;color:var(--ortx)}
+/* modal */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;animation:fi .2s}
+.ov[hidden]{display:none}
+.modal{background:var(--card);color:var(--fg);border-radius:16px;max-width:680px;width:100%;max-height:86vh;overflow:auto;padding:20px 22px;box-shadow:var(--shadow);border-top:6px solid var(--or)}
+.modal h3{font-size:20px;margin:0 0 10px;color:var(--fg)}
+.modal .x{float:right;background:var(--ch);color:var(--chfg);border:0;border-radius:50%;width:32px;height:32px;font-size:16px;line-height:1;margin:-4px -6px 6px 10px}
+.search{width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--ax);background:var(--card);color:var(--fg);font:inherit;margin:8px 0}
+.gl dt{font-weight:700;color:var(--ortx);margin-top:10px}
+.gl dd{margin:2px 0 0}
+.tag{display:inline-block;background:var(--ch);color:var(--chfg);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:4px;font-weight:700}
+.hero{background:var(--ch);color:var(--chfg);border-radius:18px;padding:26px 24px;margin:0 0 22px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,5.4vw,46px);color:var(--chfg)}
+.hero h1 b{color:var(--or)}
+.hero p{font-size:18px;opacity:.92;max-width:640px;margin:12px 0 0}
+.hero::after{content:"y′ = −ky";position:absolute;right:18px;bottom:8px;font:italic 700 34px Georgia,serif;color:var(--or);opacity:.35}
+.step-eq{font-size:15px}
+.spring{width:100%;height:auto;display:block}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.flow .node{background:var(--tint);border:1.5px solid var(--or);border-radius:10px;padding:8px 12px}
+.flow .node.end{background:var(--greenbg);border-color:var(--green)}
+.cls td select{width:100%}
+.cls td.res{font-size:14px;min-width:130px}
+.cls .okc{color:var(--green);font-weight:700}.cls .nok{color:var(--red);font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}
+.tabs button{border:1.5px solid var(--ax);background:transparent;border-radius:10px 10px 0 0;padding:8px 14px;font-weight:700}
+.tabs button.on{background:var(--or);border-color:var(--or);color:#262626}
+.tabpane{border:1.5px solid var(--line);border-radius:0 12px 12px 12px;padding:6px 14px 14px;background:var(--card)}
+@media (max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .menu{display:block}
+ nav.side{position:fixed;z-index:40;left:0;top:46px;width:min(86vw,320px);transform:translateX(-105%);transition:transform .25s;box-shadow:var(--shadow);border-right:1px solid var(--line)}
+ body.navopen nav.side{transform:none}
+ .top .brand span{display:none}
+ .hero::after{display:none}
+}
+@media (max-width:520px){
+ body{font-size:15.5px}
+ .lead{font-size:16.5px}
+ .viz{padding:10px}
+}
+.quiz .op.sel{border-color:var(--or);box-shadow:0 0 0 2px var(--or) inset}
+.gl{margin:10px 0 0;padding:0}.gl dt{font-weight:700;margin-top:12px}.gl dd{margin:2px 0 0;color:var(--mut)}
+input.srch{font:inherit;width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid var(--ax);background:var(--card);color:var(--fg)}
+.tree{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.tree .crumbs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;font-size:13px;color:var(--mut)}
+.tree .crumbs span{background:var(--tint);border-radius:999px;padding:2px 10px}
+.tree .tq{font-size:18px;font-weight:700;margin:6px 0 12px}
+.tree .leaf{background:var(--greenbg);border:1.5px solid var(--green);border-radius:12px;padding:12px 14px;margin-top:6px}
+.tabpane[hidden]{display:none!important}
+.tree .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},svg:{fontCache:'global'},options:{enableMenu:false},startup:{typeset:false,ready(){MathJax.startup.defaultReady();(window._mjq||[]).forEach(n=>MathJax.typesetPromise([n]));window._mjq=[];}}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
+</head><body>
+<header class="top"><button class="menu" type="button" aria-label="Menú">☰ Lecciones</button><div class="brand">Ecuaciones diferenciales <b><span>desde cero</span></b></div><div class="bar"><i></i></div><div class="pct">0%</div></header>
+<div class="app"><nav class="side" aria-label="Lecciones"></nav><main></main></div>
+<script>
+'use strict';
+const R=String.raw;
+const NS='http://www.w3.org/2000/svg';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+function el(tag,attrs,html){const svg=['svg','g','path','line','rect','circle','text','ellipse','polygon','polyline','defs','clipPath','marker'].includes(tag)&&(!attrs||attrs.__svg!==false);const e=svg&&tag!=='a'?document.createElementNS(NS,tag):document.createElement(tag);if(attrs)for(const k in attrs){if(k==='__svg')continue;e.setAttribute(k,attrs[k]);}if(html!=null)e.innerHTML=html;return e;}
+function htmlEl(tag,attrs,html){const e=document.createElement(tag);if(attrs)for(const k in attrs)e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e;}
+const fmt=(x,d=2)=>{if(!isFinite(x))return x>0?'∞':x<0?'−∞':'—';const a=Math.abs(x).toFixed(d).replace('.',',');return (x<0&&+Math.abs(x).toFixed(d)!==0?'−':'')+a;};
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- MathJax queue ---------- */
+let _tq=Promise.resolve();
+function typeset(node){
+  if(!(window.MathJax&&MathJax.typesetPromise)){(window._mjq=window._mjq||[]).push(node);return;}
+  _tq=_tq.then(()=>{if(!node.isConnected)return;return MathJax.typesetPromise([node]);}).catch(()=>{});
+}
+
+/* ---------- rich text: [[term|label]] and {{m:id|label}} ---------- */
+function rich(s){
+  return s.replace(/\[\[([a-z0-9_]+)(?:\|([^\]]+))?\]\]/g,(m,k,t)=>(window.G&&G[k])?`<span class="tip" tabindex="0" data-g="${k}">${t||G[k].t}</span>`:(t||k))
+          .replace(/\{\{m:([a-z0-9_]+)\|([^}]+)\}\}/g,(m,k,t)=>`<button class="mbtn" data-m="${k}">${t}</button>`);
+}
+/* note helper */
+const NOTA=(kind,title,body)=>`<aside class="nota ${kind}"><h5>${title}</h5>${body}</aside>`;
+const WHY=(title,body)=>`<details class="why"><summary>${title}</summary>${body}</details>`;
+const EQ=t=>`<div class="eq">\\[${t}\\]</div>`;
+
+/* ---------- numerics ---------- */
+const Num={
+  rk4step(f,t,y,h){const k1=f(t,y),k2=f(t+h/2,y+h/2*k1),k3=f(t+h/2,y+h/2*k2),k4=f(t+h,y+h*k3);return y+h/6*(k1+2*k2+2*k3+k4);},
+  eulerstep(f,t,y,h){return y+h*f(t,y);},
+  heunstep(f,t,y,h){const a=f(t,y),b=f(t+h,y+h*a);return y+h/2*(a+b);},
+  run(step,f,t0,y0,T,N){const h=(T-t0)/N;let t=t0,y=y0;const o=[[t,y]];for(let i=0;i<N;i++){y=step(f,t,y,h);t=t0+(i+1)*h;o.push([t,y]);}return o;},
+  /* trajectory through (t0,y0) both directions until it leaves box or blows up */
+  curve(f,t0,y0,box,h=0.02){
+    const out=[];const go=(dir)=>{let t=t0,y=y0;const arr=[];for(let i=0;i<4000;i++){y=Num.rk4step(f,t,y,dir*h);t+=dir*h;if(!isFinite(y)||Math.abs(y)>1e4)break;arr.push([t,y]);if(t<box[0]-0.2||t>box[1]+0.2||y<box[2]-3*(box[3]-box[2])||y>box[3]+3*(box[3]-box[2]))break;}return arr;};
+    const back=go(-1).reverse();const fwd=go(1);return back.concat([[t0,y0]],fwd);
+  }
+};
+
+/* ---------- Plot ---------- */
+let _pid=0;
+function niceStep(r){const e=Math.floor(Math.log10(r)),f=r/Math.pow(10,e);return (f<1.5?1:f<3.5?2:f<7.5?5:10)*Math.pow(10,e);}
+function Plot(host,o){
+  o=Object.assign({w:640,h:380,l:52,r:14,t:12,b:38,xmin:0,xmax:1,ymin:0,ymax:1,xl:'',yl:'',grid:true,nx:6,ny:5},o);
+  const id='cp'+(++_pid),W=o.w-o.l-o.r,H=o.h-o.t-o.b;
+  const svg=el('svg',{viewBox:`0 0 ${o.w} ${o.h}`,class:'plot',role:'img'});
+  const P={o,svg};
+  P.sx=x=>o.l+(x-o.xmin)/(o.xmax-o.xmin)*W;
+  P.sy=y=>o.t+(o.ymax-y)/(o.ymax-o.ymin)*H;
+  P.ix=px=>o.xmin+(px-o.l)/W*(o.xmax-o.xmin);
+  P.iy=py=>o.ymax-(py-o.t)/H*(o.ymax-o.ymin);
+  svg.appendChild(el('defs',null,`<clipPath id="${id}"><rect x="${o.l}" y="${o.t}" width="${W}" height="${H}"/></clipPath>`));
+  const gs=el('g'),gd=el('g',{'clip-path':`url(#${id})`}),gt=el('g');
+  svg.append(gs,gd,gt);
+  const sx=niceStep((o.xmax-o.xmin)/o.nx),sy=niceStep((o.ymax-o.ymin)/o.ny);
+  const dx=Math.max(0,-Math.floor(Math.log10(sx)+1e-9)),dy=Math.max(0,-Math.floor(Math.log10(sy)+1e-9));
+  let s='';
+  for(let v=Math.ceil(o.xmin/sx-1e-9)*sx;v<=o.xmax+1e-9;v+=sx){const x=P.sx(v);if(o.grid)s+=`<line class="grid" x1="${x}" x2="${x}" y1="${o.t}" y2="${o.t+H}"/>`;s+=`<text class="tk" x="${x}" y="${o.t+H+16}" text-anchor="middle">${fmt(v,dx)}</text>`;}
+  for(let v=Math.ceil(o.ymin/sy-1e-9)*sy;v<=o.ymax+1e-9;v+=sy){const y=P.sy(v);if(o.grid)s+=`<line class="grid" y1="${y}" y2="${y}" x1="${o.l}" x2="${o.l+W}"/>`;s+=`<text class="tk" x="${o.l-7}" y="${y+4}" text-anchor="end">${fmt(v,dy)}</text>`;}
+  if(o.xmin<0&&o.xmax>0)s+=`<line class="ax" x1="${P.sx(0)}" x2="${P.sx(0)}" y1="${o.t}" y2="${o.t+H}"/>`;
+  if(o.ymin<0&&o.ymax>0)s+=`<line class="ax" y1="${P.sy(0)}" y2="${P.sy(0)}" x1="${o.l}" x2="${o.l+W}"/>`;
+  s+=`<path class="ax" d="M${o.l},${o.t}V${o.t+H}H${o.l+W}"/>`;
+  if(o.xl)s+=`<text class="al" x="${o.l+W/2}" y="${o.h-6}" text-anchor="middle">${o.xl}</text>`;
+  if(o.yl)s+=`<text class="al" transform="translate(13,${o.t+H/2}) rotate(-90)" text-anchor="middle">${o.yl}</text>`;
+  gs.innerHTML=s;
+  host.appendChild(svg);
+  P.clear=()=>{gd.innerHTML='';gt.innerHTML='';};
+  const add=(g,tag,at,html)=>{const e=el(tag,at,html);g.appendChild(e);return e;};
+  P.line=(x1,y1,x2,y2,cls='cv m')=>add(gd,'line',{class:cls,x1:P.sx(x1),y1:P.sy(y1),x2:P.sx(x2),y2:P.sy(y2)});
+  P.path=(pts,cls='cv')=>{let d='',pen=false;for(const p of pts){if(!p||!isFinite(p[0])||!isFinite(p[1])||Math.abs(p[1])>1e7){pen=false;continue;}d+=(pen?'L':'M')+P.sx(p[0]).toFixed(1)+','+P.sy(p[1]).toFixed(1);pen=true;}return add(gd,'path',{class:cls,d});};
+  P.fn=(f,cls='cv',x0=o.xmin,x1=o.xmax,n=260)=>{const pts=[];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;pts.push([x,f(x)]);}return P.path(pts,cls);};
+  P.pt=(x,y,cls='pt',r=6.5)=>add(gd,'circle',{class:cls,cx:P.sx(x),cy:P.sy(y),r});
+  P.poly=(pts,cls='fill')=>add(gd,'polygon',{class:cls,points:pts.map(p=>P.sx(p[0]).toFixed(1)+','+P.sy(p[1]).toFixed(1)).join(' ')});
+  P.rect=(x0,y0,x1,y1,cls='fill')=>add(gd,'rect',{class:cls,x:Math.min(P.sx(x0),P.sx(x1)),y:Math.min(P.sy(y0),P.sy(y1)),width:Math.abs(P.sx(x1)-P.sx(x0)),height:Math.abs(P.sy(y1)-P.sy(y0))});
+  P.text=(x,y,str,cls='lb',anchor='start',ox=0,oy=0)=>add(gt,'text',{class:cls,x:P.sx(x)+ox,y:P.sy(y)+oy,'text-anchor':anchor},str);
+  P.px=(x,y,str,cls='lb',anchor='start')=>add(gt,'text',{class:cls,x,y,'text-anchor':anchor},str);
+  P.seg=(x,y,dxp,dyp,cls)=>add(gd,'line',{class:cls,x1:P.sx(x)-dxp,y1:P.sy(y)+dyp,x2:P.sx(x)+dxp,y2:P.sy(y)-dyp});
+  P.pointer=(cb)=>{
+    let down=false;
+    const pos=ev=>{const r=svg.getBoundingClientRect();const px=(ev.clientX-r.left)*o.w/r.width,py=(ev.clientY-r.top)*o.h/r.height;return [P.ix(px),P.iy(py),px,py];};
+    svg.style.cursor='crosshair';
+    svg.addEventListener('pointerdown',ev=>{const p=pos(ev);if(p[2]<o.l||p[2]>o.l+W||p[3]<o.t||p[3]>o.t+H)return;down=true;try{svg.setPointerCapture(ev.pointerId)}catch(e){}cb('down',p[0],p[1],ev);ev.preventDefault();});
+    svg.addEventListener('pointermove',ev=>{const p=pos(ev);if(down)cb('move',p[0],p[1],ev);else cb('hover',p[0],p[1],ev);});
+    const up=ev=>{if(!down)return;down=false;const p=pos(ev);cb('up',p[0],p[1],ev);};
+    svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+    svg.addEventListener('pointerleave',ev=>{if(!down)cb('leave',0,0,ev);});
+  };
+  P.W=W;P.H=H;
+  return P;
+}
+
+/* ---------- controls ---------- */
+function ctl(host,{label,min,max,step=0.01,value,dec=2,unit='',on,fmtv}){
+  const w=htmlEl('label',{class:'ctl'},`<span class="cl">${label}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${value}"><output></output>`);
+  const inp=$('input',w),out=$('output',w);
+  const upd=()=>{out.textContent=(fmtv?fmtv(+inp.value):fmt(+inp.value,dec))+unit;};
+  inp.addEventListener('input',()=>{upd();on&&on(+inp.value);});
+  upd();host.appendChild(w);
+  return {get:()=>+inp.value,set:v=>{inp.value=v;upd();},el:w,inp};
+}
+function seg(host,opts,val,on){
+  const d=htmlEl('div',{class:'seg'});
+  opts.forEach(o=>{const b=htmlEl('button',{type:'button'},o.l);b.dataset.v=o.v;if(o.v===val)b.classList.add('on');b.onclick=()=>{$$('button',d).forEach(x=>x.classList.remove('on'));b.classList.add('on');on(o.v);};d.appendChild(b);});
+  host.appendChild(d);
+  return {el:d,set(v){$$('button',d).forEach(x=>x.classList.toggle('on',x.dataset.v==String(v)));}};
+}
+function readout(host){const d=htmlEl('div',{class:'readout'});host.appendChild(d);return items=>{d.innerHTML=items.map(i=>`<span class="${i.c||''}">${i.l}: <b>${i.v}</b></span>`).join('');};}
+function viz(host,title){const v=htmlEl('div',{class:'viz'},`<div class="vt">${title}</div>`);host.appendChild(v);return v;}
+function row(host){const r=htmlEl('div',{class:'row'});host.appendChild(r);return r;}
+const timers=[];
+const later={interval(fn,ms){const t=setInterval(fn,ms);timers.push(t);return t;},clear(t){clearInterval(t);}};
+
+/* ---------- Stepper ---------- */
+function Stepper(host,title,steps){
+  host.className='stepper';
+  host.innerHTML=`<div class="sh">${title}</div><div class="sb"></div><div class="stbar"><button class="btn sm sec prev" type="button">← Atrás</button><button class="btn sm next" type="button">Siguiente paso →</button><div class="dots">${steps.map(()=>'<i></i>').join('')}</div><button class="btn sm sec all" type="button">Ver todo</button></div>`;
+  const sb=$('.sb',host),prev=$('.prev',host),next=$('.next',host),dots=$$('.dots i',host);
+  let i=0;
+  function render(){
+    sb.innerHTML=steps.slice(0,i+1).map((s,k)=>`<div class="stp ${k<i?'past':''}"><div class="num">${k+1}</div><div><p class="say">${rich(s.say)}</p>${s.eq?`<div class="step-eq">\\[${s.eq}\\]</div>`:''}</div></div>`).join('');
+    dots.forEach((d,k)=>d.classList.toggle('on',k<=i));
+    prev.disabled=i===0;next.disabled=i===steps.length-1;
+    next.textContent=i===steps.length-2?'Último paso →':'Siguiente paso →';
+    typeset(sb);
+  }
+  prev.onclick=()=>{if(i>0){i--;render();}};
+  next.onclick=()=>{if(i<steps.length-1){i++;render();}};
+  $('.all',host).onclick=()=>{i=steps.length-1;render();};
+  render();
+}
+
+/* ---------- Quiz ---------- */
+function Quiz(host,items,onDone){
+  host.className='quiz';let done=0,ok=0;
+  items.forEach((it,qi)=>{
+    const q=htmlEl('div',{class:'qq'});
+    q.innerHTML=`<div class="qt">${qi+1}. ${rich(it.q)}</div>`;
+    const btns=it.opts.map((o,oi)=>{const b=htmlEl('button',{type:'button',class:'op'},rich(o));q.appendChild(b);return b;});
+    btns.forEach((b,oi)=>b.onclick=()=>{
+      btns.forEach(x=>x.disabled=true);
+      const good=oi===it.ans;if(good)ok++;
+      b.classList.add(good?'ok':'no');if(!good)btns[it.ans].classList.add('ok');
+      const fb=htmlEl('div',{class:'fb'},`<b>${good?'¡Correcto!':'Todavía no.'}</b> ${rich(it.why)}`);q.appendChild(fb);typeset(q);
+      done++;if(done===items.length){const sc=htmlEl('div',{class:'score'},`Resultado: ${ok} de ${items.length}${ok===items.length?' — ¡perfecto!':''}`);host.appendChild(sc);onDone&&onDone(ok,items.length);}
+    });
+    host.appendChild(q);
+  });
+  typeset(host);
+}
+
+/* ---------- popovers & modals ---------- */
+const pop=htmlEl('div',{class:'pop',role:'tooltip'});pop.hidden=true;
+const ov=htmlEl('div',{class:'ov'});ov.hidden=true;
+let popFor=null,hideT=null;
+function showTip(t){
+  const g=G[t.dataset.g];if(!g)return;clearTimeout(hideT);
+  pop.innerHTML=`<h5>${g.t}</h5><p>${rich(g.d)}</p>`;pop.hidden=false;popFor=t;
+  const r=t.getBoundingClientRect(),sx=window.scrollX,sy=window.scrollY,pw=Math.min(340,window.innerWidth-16);
+  pop.style.maxWidth=pw+'px';
+  let left=clamp(r.left+sx,sx+8,sx+window.innerWidth-pw-8);
+  pop.style.left=left+'px';pop.style.top=(r.bottom+sy+8)+'px';
+  typeset(pop);
+  const pr=pop.getBoundingClientRect();if(pr.bottom>window.innerHeight&&r.top>pr.height+16){pop.style.top=(r.top+sy-pr.height-8)+'px';}
+}
+function hideTip(){pop.hidden=true;popFor=null;}
+function openModal(id){
+  const m=M[id];if(!m)return;
+  ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-label="${m.t}"><button class="x" type="button" aria-label="Cerrar">✕</button><h3>${m.t}</h3><div class="mb">${rich(m.h)}</div></div>`;
+  ov.hidden=false;typeset(ov);$('.x',ov).focus();
+  if(m.init)m.init($('.mb',ov));
+}
+function closeModal(){ov.hidden=true;ov.innerHTML='';}
+document.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('.tip');
+  if(t){if(popFor===t&&!pop.hidden)hideTip();else showTip(t);return;}
+  const m=e.target.closest&&e.target.closest('.mbtn');
+  if(m){openModal(m.dataset.m);return;}
+  if(e.target===ov||(e.target.closest&&e.target.closest('.x')&&ov.contains(e.target)))closeModal();
+  if(!e.target.closest('.pop'))hideTip();
+});
+document.addEventListener('mouseover',e=>{if(e.target.closest&&e.target.closest('.tip')&&window.matchMedia('(hover:hover)').matches){showTip(e.target.closest('.tip'));}});
+document.addEventListener('mouseout',e=>{const t=e.target.closest&&e.target.closest('.tip');if(t&&window.matchMedia('(hover:hover)').matches){hideT=setTimeout(hideTip,250);}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideTip();closeModal();}if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('tip')){showTip(e.target);}});
+
+/* ---------- app / router ---------- */
+const LESSONS=[];
+let cur=-1,seen=new Set();
+try{seen=new Set(JSON.parse(store.get('ode_seen_v1')||'[]'));}catch(e){}
+function markSeen(id){if(!seen.has(id)){seen.add(id);store.set('ode_seen_v1',JSON.stringify([...seen]));refreshNav();}}
+function refreshNav(){
+  $$('nav.side a').forEach((a,i)=>{a.classList.toggle('done',seen.has(LESSONS[i].id));a.classList.toggle('on',i===cur);});
+  const p=Math.round(100*seen.size/LESSONS.length);$('.top .bar i').style.width=p+'%';$('.top .pct').textContent=p+'%';
+}
+function buildNav(){
+  $('nav.side').innerHTML='<h6>Ruta del curso</h6><ol>'+LESSONS.map((l,i)=>`<li><a href="#${l.id}" data-i="${i}"><span class="n">${l.n}</span><span>${l.t}<span class="sub">${l.sub||''}</span></span></a></li>`).join('')+'</ol>';
+}
+let io=null;
+function render(i){
+  timers.forEach(clearInterval);timers.length=0;hideTip();closeModal();if(io)io.disconnect();
+  cur=i;const L=LESSONS[i],main=$('main');
+  const prevL=LESSONS[i-1],nextL=LESSONS[i+1];
+  main.innerHTML=`<article class="lesson"><header class="lhead"><div class="kick">Lección ${L.n} de ${LESSONS.length-1}${L.n===0?'':''} · ${L.min} min</div><h1>${L.t}</h1></header>${L.goals?`<div class="goals"><b>En esta lección vas a poder:</b><ul>${L.goals.map(g=>`<li>${rich(g)}</li>`).join('')}</ul></div>`:''}<div class="body">${rich(L.html)}</div>${L.quiz?'<h2>Comprueba lo aprendido</h2><div class="quizhost"></div>':''}<div class="lnav">${prevL?`<a class="btn sec" href="#${prevL.id}">← ${prevL.t}</a>`:'<span></span>'}${nextL?`<a class="btn" href="#${nextL.id}">Siguiente: ${nextL.t} →</a>`:'<span></span>'}</div><div class="sentinel" style="height:2px"></div></article>`;
+  if(L.n===0){$('.lhead',main).style.display='none';}
+  if(L.init)L.init($('.body',main));
+  if(L.quiz)Quiz($('.quizhost',main),L.quiz);
+  typeset(main);
+  window.scrollTo(0,0);
+  document.title=(L.n?`${L.n}. `:'')+L.t+' · Ecuaciones diferenciales';
+  document.body.classList.remove('navopen');
+  io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))markSeen(L.id);},{threshold:0});io.observe($('.sentinel',main));
+  refreshNav();
+}
+function route(){const id=location.hash.slice(1);let i=LESSONS.findIndex(l=>l.id===id);if(i<0)i=0;if(i!==cur)render(i);}
+function boot(){
+  document.body.append(pop,ov);
+  buildNav();
+  window.addEventListener('hashchange',route);
+  $('.menu').onclick=()=>document.body.classList.toggle('navopen');
+  route();
+}
+
+/* ---------- Glosario (pop-ups al tocar una palabra subrayada) ---------- */
+const G={
+funcion:{t:'Función',d:R`Una regla que a cada entrada \(t\) le asigna <b>una</b> salida \(y=f(t)\). La gráfica dibuja todos los pares \((t,y)\).`},
+limite:{t:'Límite',d:R`El valor hacia el que se acerca una expresión cuando la variable se acerca (sin llegar) a un punto. Es lo que permite hablar de “cambio en un instante”.`},
+secante:{t:'Secante',d:R`Recta que corta la curva en <b>dos</b> puntos. Su pendiente es el cambio promedio en un intervalo.`},
+tangente:{t:'Tangente',d:R`Recta que “apenas toca” la curva en un punto y tiene su misma inclinación allí. Su pendiente es la derivada.`},
+pendiente:{t:'Pendiente',d:R`Cuánto sube (o baja) la recta por cada unidad que avanzas a la derecha: \(\dfrac{\Delta y}{\Delta t}\).`},
+derivada:{t:'Derivada',d:R`Rapidez de cambio <b>instantánea</b>: el límite de \(\dfrac{y(t+\Delta t)-y(t)}{\Delta t}\) cuando \(\Delta t\to0\). Geométricamente, la pendiente de la tangente. Se escribe \(y'\) o \(\dfrac{dy}{dt}\).`},
+integral:{t:'Integral',d:R`Suma de infinitos pedacitos \(f(t)\,dt\). Mide el área bajo la curva y deshace la derivada.`},
+antiderivada:{t:'Antiderivada',d:R`Una función \(F\) tal que \(F'=f\). Siempre viene con “\(+C\)” porque la derivada ignora las constantes.`},
+exponencial:{t:'Función exponencial',d:R`\(e^{t}\) (con \(e\approx2{,}718\)) es la función que es <b>igual a su propia derivada</b>. Por eso aparece cuando algo cambia proporcionalmente a lo que hay.`},
+ln:{t:'Logaritmo natural',d:R`\(\ln\) es la inversa de \(e^{x}\): \(\ln(e^x)=x\). Sirve para “bajar” un exponente.`},
+regla_cadena:{t:'Regla de la cadena',d:R`Derivar una función dentro de otra: \(\big(f(g(t))\big)'=f'(g(t))\cdot g'(t)\). Ej.: \((e^{t^2/2})'=t\,e^{t^2/2}\).`},
+regla_producto:{t:'Regla del producto',d:R`\((u\,v)'=u'v+u\,v'\). Es la base del factor integrante.`},
+edo:{t:'EDO',d:R`Ecuación diferencial <b>ordinaria</b>: la incógnita es una función de <b>una sola</b> variable y aparecen sus derivadas.`},
+edp:{t:'EDP',d:R`Ecuación en derivadas <b>parciales</b>: la incógnita depende de varias variables (p. ej. \(u(x,t)\)) y aparecen derivadas \(\partial\).`},
+orden:{t:'Orden',d:R`La derivada <b>más alta</b> que aparece. \(y'\) → primer orden; \(y''\) → segundo.`},
+lineal:{t:'Lineal',d:R`\(y\) y sus derivadas aparecen solo a la primera potencia, sin multiplicarse entre sí ni dentro de funciones como \(\sin y\). Los coeficientes sí pueden depender de \(t\).`},
+parametro:{t:'Parámetro',d:R`Un número fijo que describe el fenómeno (como \(k\) o \(r\)). No cambia mientras evoluciona el sistema.`},
+proporcional:{t:'Proporcional',d:R`“\(A\) es proporcional a \(B\)” significa \(A=c\,B\) para una constante \(c\). Si \(B\) se duplica, \(A\) se duplica.`},
+vida_media:{t:'Vida media',d:R`Tiempo en que una cantidad que decae se reduce a la mitad: \(\dfrac{\ln 2}{k}\). No depende de cuánto haya al inicio.`},
+solucion:{t:'Solución',d:R`Una función que, al sustituirla (con sus derivadas) en la ecuación, la vuelve verdadera para todo \(t\).`},
+solgeneral:{t:'Solución general',d:R`La <b>familia completa</b> de soluciones, con constantes libres (\(C\)). Una EDO de orden \(n\) tiene \(n\) constantes.`},
+solparticular:{t:'Solución particular',d:R`El miembro de la familia que cumple una condición inicial: se fija \(C\).`},
+pvi:{t:'Problema de valor inicial',d:R`Una EDO junto con el valor de la función en un instante (\(y(t_0)=y_0\)). Elige <b>una</b> curva de la familia.`},
+unicidad:{t:'Existencia y unicidad',d:R`Si \(f(t,y)\) y \(\partial f/\partial y\) son continuas cerca de un punto, por ese punto pasa <b>una y solo una</b> solución. Por eso las curvas solución no se cruzan.`},
+campo:{t:'Campo de direcciones',d:R`Dibujo de la pendiente \(f(t,y)\) que la ecuación exige en cada punto. Las soluciones son curvas que siguen las flechas.`},
+equilibrio:{t:'Equilibrio',d:R`Solución constante: \(y'=0\) y nada cambia. En una ecuación autónoma \(y'=f(y)\) son los ceros de \(f\).`},
+estable:{t:'Estable / inestable',d:R`Un equilibrio es <b>estable</b> si las soluciones cercanas se acercan a él; <b>inestable</b> si se alejan.`},
+autonoma:{t:'Autónoma',d:R`La ecuación no depende explícitamente de \(t\): \(y'=f(y)\). Su comportamiento se lee en la “línea de fase”.`},
+separable:{t:'Separable',d:R`\(y'=g(t)\,h(y)\): un producto de algo en \(t\) por algo en \(y\). Permite dejar cada variable de su lado e integrar.`},
+factor_integrante:{t:'Factor integrante',d:R`Función \(\mu(t)=e^{\int p\,dt}\) que, al multiplicar \(y'+p\,y=q\), convierte el lado izquierdo en \((\mu y)'\).`},
+transitorio:{t:'Transitorio',d:R`Parte de la solución que viene de la condición inicial y se apaga con el tiempo (como \(Ce^{-at}\)).`},
+euler:{t:'Método de Euler',d:R`Avanzar un paso \(h\) siguiendo la pendiente actual: \(y_{n+1}=y_n+h\,f(t_n,y_n)\).`},
+paso:{t:'Tamaño de paso',d:R`El \(h\) de un método numérico: cuánto avanzamos en \(t\) en cada iteración. Más pequeño = más preciso pero más lento.`},
+orden_num:{t:'Orden de un método',d:R`Si el error global es proporcional a \(h^p\), el método es de orden \(p\). Euler: 1. Heun: 2. RK4: 4. Con \(h\) a la mitad, el error baja \(2^p\) veces.`},
+estabilidad:{t:'Estabilidad numérica',d:R`Con un \(h\) demasiado grande un método puede <b>explotar</b> aunque la solución real sea suave. Ej.: Euler en \(y'=-10y\) pide \(h<0{,}2\).`},
+sistema:{t:'Sistema de EDO',d:R`Varias ecuaciones acopladas: la rapidez de cada cantidad depende de las otras.`},
+r0:{t:'Número básico de reproducción \(R_0\)',d:R`En SIR, \(R_0=\beta/\gamma\): contagios que genera un infectado en una población totalmente susceptible. Si \(R_0>1\) hay epidemia.`},
+caracteristica:{t:'Ecuación característica',d:R`Al probar \(y=e^{rt}\) en \(y''+by'+ky=0\) sale \(r^2+br+k=0\). Sus raíces dicen cómo es la solución.`},
+amortiguamiento:{t:'Amortiguamiento',d:R`Fricción que gasta energía. En \(y''+by'+ky=0\) es el coeficiente \(b\).`},
+gradiente:{t:'Gradiente',d:R`El vector de derivadas parciales de la pérdida respecto a cada parámetro. Apunta “cuesta arriba”; se avanza en sentido contrario.`},
+descenso:{t:'Descenso de gradiente',d:R`Algoritmo de entrenamiento: \(\theta\leftarrow\theta-\eta\,\nabla L(\theta)\). Es el método de Euler aplicado a \(\theta'=-\nabla L\).`},
+tasa_aprendizaje:{t:'Tasa de aprendizaje \(\eta\)',d:R`Tamaño del paso del descenso de gradiente. Si es muy grande el entrenamiento diverge; si es muy pequeño, tarda mucho.`},
+resnet:{t:'Red residual (ResNet)',d:R`Red cuyas capas hacen \(h_{n+1}=h_n+f(h_n)\): suman un “pequeño cambio” al estado, exactamente como un paso de Euler.`},
+neural_ode:{t:'Neural ODE',d:R`Modelo donde la red define la derivada \(h'=f(h,t;\theta)\) y un resolvedor de EDO produce la salida (Chen et al., 2018).`},
+ema:{t:'Media móvil exponencial',d:R`\(y_{n+1}=(1-\alpha)y_n+\alpha x_n\). Es un paso de Euler de la EDO lineal \(y'=(x-y)/\tau\) con \(\alpha=h/\tau\).`},
+delta:{t:'Δ (delta mayúscula)',d:R`Letra griega: un cambio <b>finito</b>, medible, como \(\Delta t=0{,}5\).`},
+dsimb:{t:'d (diferencial)',d:R`Una “d” normal: el cambio infinitamente pequeño. \(\dfrac{dy}{dt}\) es un solo símbolo para la derivada.`},
+parcial:{t:'∂ (derivada parcial)',d:R`“d redonda”: no es griega, es una d estilizada. Se usa cuando la función depende de varias variables y derivas respecto a una dejando las otras fijas.`},
+saturacion:{t:'Capacidad de carga \(K\)',d:R`En el modelo logístico, el valor máximo que el entorno puede sostener. La población se acerca a \(K\).`}
+};
+
+/* ---------- Ventanas emergentes (botones 💡) ---------- */
+const M={
+reglas:{t:'Tabla de reglas de derivación',h:R`<table class="t"><tr><th>Regla</th><th>Fórmula</th><th>Ejemplo</th></tr>
+<tr><td>Constante</td><td>\((c)'=0\)</td><td>\((7)'=0\)</td></tr>
+<tr><td>Potencia</td><td>\((t^n)'=n\,t^{n-1}\)</td><td>\((t^3)'=3t^2\)</td></tr>
+<tr><td>Suma y múltiplo</td><td>\((af+bg)'=af'+bg'\)</td><td>\((3t^2-5t)'=6t-5\)</td></tr>
+<tr><td>Exponencial</td><td>\((e^{at})'=a\,e^{at}\)</td><td>\((e^{-2t})'=-2e^{-2t}\)</td></tr>
+<tr><td>Logaritmo</td><td>\((\ln t)'=1/t\)</td><td>en \(t=2\): \(0{,}5\)</td></tr>
+<tr><td>Producto</td><td>\((uv)'=u'v+uv'\)</td><td>\((te^t)'=e^t+te^t\)</td></tr>
+<tr><td>Cadena</td><td>\((f(g))'=f'(g)\,g'\)</td><td>\((e^{t^2/2})'=t\,e^{t^2/2}\)</td></tr></table>
+<p>No hace falta memorizar con el límite: estas reglas <b>salen</b> de él. Las dos que más vas a usar en ecuaciones diferenciales son la del producto (factor integrante) y la de la cadena (separar variables).</p>`},
+tablaint:{t:'Integrales básicas e integración por partes',h:R`<table class="t"><tr><th>Integral</th><th>Resultado</th></tr>
+<tr><td>\(\int t^n\,dt\;(n\ne-1)\)</td><td>\(\dfrac{t^{n+1}}{n+1}+C\)</td></tr>
+<tr><td>\(\int \dfrac1t\,dt\)</td><td>\(\ln|t|+C\)</td></tr>
+<tr><td>\(\int e^{at}\,dt\)</td><td>\(\dfrac1a e^{at}+C\)</td></tr></table>
+<p><b>Por partes</b> sale de la regla del producto leída al revés: \(\int u\,dv=uv-\int v\,du\).</p>
+<p>Ejemplo: \(\int t\,e^{t}dt\). Elige \(u=t\) y \(dv=e^t dt\) → \(du=dt\), \(v=e^t\). Resulta \(te^t-\int e^t dt=te^t-e^t+C\). Compruébalo derivando: \((te^t-e^t)'=e^t+te^t-e^t=te^t\) ✓.</p>`},
+porque_e:{t:'¿Por qué existe el número e?',h:R`<p>Busca una función que sea igual a su derivada: \(y'=y\). Si la función crece, su derivada también, y eso la hace crecer aún más rápido. Hay exactamente una familia que lo cumple: \(y=C\,e^{t}\), donde \(e\approx2{,}71828\) es el número que hace que la pendiente en \(t=0\) sea exactamente 1.</p><p>Con una constante \(a\): \((e^{at})'=a\,e^{at}\). Por eso <b>todo fenómeno cuya rapidez es proporcional a su tamaño</b> (\(y'=ay\)) tiene soluciones exponenciales. Es la solución de la ecuación diferencial más importante de todas.</p>`},
+cmas:{t:'¿Por qué aparece “+C”?',h:R`<p>Las funciones \(t^2+3\), \(t^2\) y \(t^2-7\) tienen <b>la misma derivada</b>: \(2t\). La derivada borra las constantes, así que al ir hacia atrás (integrar) no hay forma de saber cuál había. Escribimos \(+C\) para decir “cualquiera”.</p><p>En ecuaciones diferenciales esa \(C\) es el corazón del tema: la ecuación fija la <b>inclinación</b> de las curvas, pero no su <b>altura</b>. La altura la fija la condición inicial.</p>`},
+dintegral:{t:'¿Qué significa la “d” dentro de la integral?',h:R`<p>En \(\int f(t)\,dt\) la \(dt\) hace dos trabajos:</p><ol><li>Es el <b>ancho</b> de cada rectangulito que sumamos (altura \(f(t)\) × ancho \(dt\)).</li><li>Indica <b>respecto a qué variable</b> se suma.</li></ol>
+<p>Por eso al separar \(\dfrac{dy}{dt}=g(t)h(y)\) en \(\dfrac{dy}{h(y)}=g(t)\,dt\) e integrar ambos lados, cada lado suma en su propia variable.</p>
+<p><b>Justificación real (regla de la cadena):</b> integrando respecto a \(t\):
+\[\int\frac{1}{h(y(t))}\,y'(t)\,dt=\int g(t)\,dt.\]
+En la izquierda hacemos \(u=y(t)\), entonces \(du=y'(t)\,dt\) y queda \(\int\dfrac{du}{h(u)}\). Eso es exactamente lo que escribimos como \(\int\dfrac{dy}{h(y)}\). Tratar \(dy\) y \(dt\) como “números sueltos” es un atajo válido gracias a este cambio de variable.</p>`},
+porque_mu:{t:'¿De dónde sale el factor integrante?',h:R`<p>Partimos de \(y'+p(t)\,y=q(t)\). Multiplicamos por una función desconocida \(\mu(t)\):
+\[\mu y'+\mu p\,y=\mu q.\]
+Por la <b>regla del producto</b>: \((\mu y)'=\mu y'+\mu'y\). El lado izquierdo de arriba se parece a eso. Se vuelve <i>exactamente</i> \((\mu y)'\) si \(\mu'=\mu\,p\).</p>
+<p>Pero \(\mu'=p\,\mu\) es una ecuación <b>separable</b>: \(\dfrac{d\mu}{\mu}=p\,dt\Rightarrow\ln\mu=\int p\,dt\Rightarrow\mu=e^{\int p\,dt}\). (La constante de integración puede tomarse 0: cualquier \(\mu\) que sirva nos vale.)</p>
+<p>Moraleja: el método lineal se apoya en el separable, y el separable en la regla de la cadena. Todo está conectado.</p>`},
+forma_estandar:{t:'Llevar una ecuación a forma estándar',h:R`<p>La forma estándar es \(y'+p(t)\,y=q(t)\): el coeficiente de \(y'\) debe ser <b>1</b>.</p>
+<table class="t"><tr><th>Ecuación dada</th><th>Dividir / reordenar</th><th>\(p(t)\)</th><th>\(q(t)\)</th></tr>
+<tr><td>\(y'=t-y\)</td><td>\(y'+y=t\)</td><td>\(1\)</td><td>\(t\)</td></tr>
+<tr><td>\(t\,y'+2y=t^2\)</td><td>÷\(t\): \(y'+\tfrac2t y=t\)</td><td>\(2/t\)</td><td>\(t\)</td></tr>
+<tr><td>\(2y'+6y=4\)</td><td>÷2: \(y'+3y=2\)</td><td>\(3\)</td><td>\(2\)</td></tr></table>
+<p>Error clásico: leer \(p\) sin dividir antes. En \(t\,y'+2y=t^2\), \(p\) <b>no</b> es 2.</p>`},
+euler_f:{t:'Euler: la idea y la fórmula',h:R`<p>En \((t_n,y_n)\) la ecuación te dice la pendiente \(f(t_n,y_n)\). Si avanzas un paso \(h\) en línea recta con esa pendiente:
+\[y_{n+1}=y_n+h\,f(t_n,y_n),\qquad t_{n+1}=t_n+h.\]
+Es la aproximación por <b>tangente</b>. Error por paso \(\sim h^2\), error acumulado \(\sim h\) → <b>orden 1</b>.</p>`},
+heun_f:{t:'Heun (Euler mejorado), orden 2',h:R`<p>Usa el <b>promedio</b> de la pendiente al inicio y al final del paso:
+\[k_1=f(t_n,y_n),\quad k_2=f(t_n+h,\,y_n+h\,k_1),\quad y_{n+1}=y_n+\tfrac h2(k_1+k_2).\]
+Primero “espía” con Euler hacia dónde llegarías, mira la pendiente allí y promedia. Error global \(\sim h^2\).</p>`},
+rk4_f:{t:'Runge–Kutta 4 (RK4), orden 4',h:R`<p>Promedia cuatro pendientes por paso:
+\[k_1=f(t,y),\;k_2=f(t+\tfrac h2,y+\tfrac h2k_1),\;k_3=f(t+\tfrac h2,y+\tfrac h2k_2),\;k_4=f(t+h,y+hk_3)\]
+\[y_{n+1}=y_n+\tfrac h6\,(k_1+2k_2+2k_3+k_4).\]
+Es el “estándar” de los resolvedores. Error global \(\sim h^4\): partir \(h\) a la mitad reduce el error ~16 veces.</p>`},
+sir_t:{t:'Qué significa cada término de SIR',h:R`<p>\(N\) = población total (constante). \(S\) susceptibles, \(I\) infectados, \(R\) recuperados.</p>
+<table class="t"><tr><th>Término</th><th>Lectura</th></tr>
+<tr><td>\(-\beta\,S\,I/N\) en \(S'\)</td><td>Cada encuentro susceptible–infectado puede contagiar. Si hay más de cualquiera de los dos, más contagios. Los contagiados <b>salen</b> de \(S\).</td></tr>
+<tr><td>\(+\beta\,S\,I/N\) en \(I'\)</td><td>Los mismos contagiados <b>entran</b> a \(I\). Lo que sale de un grupo entra a otro: nadie se pierde.</td></tr>
+<tr><td>\(-\gamma\,I\) en \(I'\)</td><td>Cada infectado se recupera con tasa \(\gamma\) (tiempo medio de infección \(1/\gamma\)).</td></tr>
+<tr><td>\(+\gamma\,I\) en \(R'\)</td><td>Los recuperados salen de \(I\) y entran a \(R\).</td></tr></table>
+<p>Al sumar las tres ecuaciones: \((S+I+R)'=0\). La población se conserva: una buena comprobación del modelo.</p>`},
+caract:{t:'¿Por qué probar y = e^{rt}?',h:R`<p>Queremos \(y''+by'+ky=0\). Necesitamos una función cuya derivada y segunda derivada sean “parecidas” a ella misma, para que se puedan cancelar. La exponencial lo cumple: si \(y=e^{rt}\), entonces \(y'=r\,e^{rt}\) y \(y''=r^2e^{rt}\).</p>
+<p>Sustituyendo: \(e^{rt}\,(r^2+br+k)=0\). Como \(e^{rt}\neq0\), se necesita \(r^2+br+k=0\): una ecuación <b>algebraica</b> (de segundo grado). Resolver la EDO se redujo a resolver un polinomio.</p>
+<p>Las raíces \(r=\dfrac{-b\pm\sqrt{b^2-4k}}{2}\) dicen todo:</p><ul><li>\(b^2-4k>0\): dos raíces reales → dos exponenciales (<b>sobreamortiguado</b>).</li><li>\(b^2-4k=0\): raíz doble → \((c_1+c_2t)e^{rt}\) (<b>crítico</b>).</li><li>\(b^2-4k<0\): raíces complejas \(\alpha\pm i\beta\) → \(e^{\alpha t}\cos\beta t\) y \(e^{\alpha t}\sin\beta t\) (<b>oscila</b>).</li></ul>`},
+logistica_d:{t:'Cómo se resuelve el modelo logístico',h:R`<p>\(P'=rP\left(1-\dfrac PK\right)\) es separable: \(\dfrac{dP}{P(1-P/K)}=r\,dt\). Con fracciones parciales:
+\(\dfrac1{P(1-P/K)}=\dfrac1P+\dfrac{1/K}{1-P/K}\), así que
+\(\ln|P|-\ln|1-P/K|=rt+c\Rightarrow\dfrac{P}{1-P/K}=Ae^{rt}\).
+Despejando y usando \(P(0)=P_0\):
+\[P(t)=\frac{K}{1+\left(\dfrac{K-P_0}{P_0}\right)e^{-rt}}.\]
+Con \(K=1\) y \(P_0=\tfrac12\) es la <b>sigmoide</b> \(\dfrac1{1+e^{-rt}}\) de la regresión logística.</p>`},
+gd_euler:{t:'Descenso de gradiente = Euler',h:R`<p>Imagina los parámetros \(\theta(t)\) deslizándose cuesta abajo por el paisaje de pérdida \(L\), siempre en dirección contraria al gradiente:
+\[\theta'(t)=-\nabla L(\theta).\]
+Esta es la <b>EDO del flujo del gradiente</b>. Un paso de Euler de tamaño \(h\) es
+\(\theta_{n+1}=\theta_n+h\,(-\nabla L(\theta_n))=\theta_n-h\,\nabla L(\theta_n)\),
+que es el descenso de gradiente con \(\eta=h\).</p>
+<p>Para \(L=\tfrac12\lambda\theta^2\): el flujo es \(\theta'=-\lambda\theta\) (¡decaimiento exponencial!) y Euler da \(\theta_{n+1}=(1-\eta\lambda)\theta_n\). Converge solo si \(|1-\eta\lambda|<1\), es decir \(\eta<2/\lambda\). La misma condición de estabilidad que viste con \(y'=-10y\).</p>`},
+ema_d:{t:'La EMA como EDO lineal',h:R`<p>Un filtro que “persigue” una señal \(x(t)\) con constante de tiempo \(\tau\): \(y'=\dfrac{x-y}{\tau}\). Reordenando, \(y'+\dfrac1\tau y=\dfrac1\tau x\): forma estándar con \(p=1/\tau\). La solución se obtiene con factor integrante y tiene un transitorio \(e^{-t/\tau}\).</p>
+<p>Euler con paso \(h\): \(y_{n+1}=y_n+\dfrac h\tau(x_n-y_n)=(1-\alpha)y_n+\alpha x_n\), con \(\alpha=h/\tau\). Es la media móvil exponencial de los paneles de métricas y de Adam (\(\beta_1=0{,}9\Rightarrow\alpha=0{,}1\)).</p>`},
+unicidad_t:{t:'El teorema de existencia y unicidad',h:R`<p>Sea \(y'=f(t,y)\), \(y(t_0)=y_0\). Si \(f\) y \(\dfrac{\partial f}{\partial y}\) son continuas en un rectángulo alrededor de \((t_0,y_0)\), existe una solución en un intervalo alrededor de \(t_0\), y es <b>única</b>.</p>
+<p>Consecuencias: (1) dos soluciones distintas nunca se cruzan; (2) un modelo bien planteado predice un único futuro.</p>
+<p>Cuando falla \(\partial f/\partial y\) puede perderse la unicidad: \(y'=3y^{2/3}\) tiene \(\dfrac{\partial f}{\partial y}=2y^{-1/3}\), que no existe en \(y=0\). Ahí nacen infinitas soluciones.</p>`}
+};
+
+/* ============ LECCIÓN 0: BIENVENIDA ============ */
+LESSONS.push({id:'inicio',n:0,t:'Bienvenida',sub:'El mapa del curso',min:3,
+html:R`
+<div class="hero"><div class="tag">Curso interactivo</div>
+<h1 style="margin-top:10px">Ecuaciones diferenciales, <b>desde cero</b></h1>
+<p>Una ecuación diferencial es una <b>regla de cambio</b>. Aquí aprendes a leerla, resolverla y usarla, paso a paso, hasta entrenar una red neuronal.</p></div>
+
+<h2>Empecemos con algo que ya conoces</h2>
+<p>Dejas un café a 90 °C en una habitación a 20 °C. No sabes <i>de antemano</i> cuál será la temperatura en cada minuto, pero sí sabes una <b>regla</b>: mientras más caliente esté respecto al aire, más rápido se enfría. Mueve los controles y observa cómo esa regla dibuja toda la curva.</p>
+<div id="teaser"></div>
+${NOTA('key','Esa es la idea del curso','<p>Una ecuación diferencial <b>no te dice cuánto vale</b> algo: te dice <b>cómo cambia</b>. Resolverla es reconstruir el valor a partir de su regla de cambio.</p>')}
+
+<h2>Cómo usar esta página</h2>
+<p>Todo es tocable. Vas a encontrar:</p>
+<table class="t"><tr><th>Elemento</th><th>Para qué sirve</th></tr>
+<tr><td><span class="tip" tabindex="0" data-g="derivada">Palabras con subrayado punteado</span></td><td>Toca (o pasa el cursor) para ver su definición en una burbuja.</td></tr>
+<tr><td>{{m:porque_e|Botones 💡}}</td><td>Abren una ventana con una explicación más profunda. Ciérrala con Esc o con ✕.</td></tr>
+<tr><td><b>▶ Simuladores</b></td><td>Deslizadores y gráficos que reaccionan al instante. Muchos se pueden arrastrar o tocar.</td></tr>
+<tr><td><b>Pasos</b></td><td>Avanzas con «Siguiente paso» y ves cómo se construye cada solución.</td></tr>
+<tr><td><b>Cuestionarios</b></td><td>Al final de cada lección. Te explican por qué cada respuesta es correcta.</td></tr></table>
+${NOTA('why','¿Por qué…?','<p>Las cajas azules responden <i>por qué</i> se hace cada paso. En este curso casi nada es un truco: todo sale de reglas que ya conoces.</p>')}
+${NOTA('warn','Cuidado','<p>Las cajas rojas marcan los errores más comunes de los estudiantes.</p>')}
+${NOTA('ia','En IA','<p>Las cajas naranja conectan lo que acabas de aprender con inteligencia artificial y datos. Al final hay un caso completo.</p>')}
+
+<h2>La ruta</h2>
+<div class="cards" id="routecards"></div>
+`,
+init(root){
+  const host=viz($('#teaser',root),'Simulador: el café que se enfría');
+  const P=Plot($('#teaser .viz',root),{xmin:0,xmax:30,ymin:0,ymax:100,xl:'tiempo (min)',yl:'temperatura (°C)'});
+  const c=row(host);
+  const T0=ctl(c,{label:'T₀',min:40,max:100,step:1,value:90,dec:0,unit:' °C',on:draw});
+  const Ta=ctl(c,{label:'Aire',min:0,max:30,step:1,value:20,dec:0,unit:' °C',on:draw});
+  const K=ctl(c,{label:'k',min:0.03,max:0.5,step:0.01,value:0.15,dec:2,unit:' /min',on:draw});
+  const ro=readout(host);
+  function draw(){
+    const t0=T0.get(),ta=Ta.get(),k=K.get();
+    P.clear();P.line(0,ta,30,ta,'cv m d');P.text(29.5,ta,'aire',"lb m",'end',0,-6);
+    P.fn(t=>ta+(t0-ta)*Math.exp(-k*t),'cv');
+    const tt=Math.log((t0-ta)/(40-ta))/k;
+    P.pt(0,t0);
+    if(t0>40&&tt<30){P.line(tt,0,tt,40,'cv m dot');P.pt(tt,40,'pt b');P.text(tt,40,'40 °C','lb b','start',8,-6);}
+    ro([{l:'Regla',v:'T′ = −k (T − T_aire)'},{l:'T a los 10 min',v:fmt(ta+(t0-ta)*Math.exp(-k*10),1)+' °C'},{l:'Llega a 40 °C en',v:(t0>40&&isFinite(tt))?fmt(tt,1)+' min':'—'}]);
+  }
+  draw();
+  $('#routecards',root).innerHTML=LESSONS.slice(1).map(l=>`<a class="mini" href="#${l.id}"><div class="k">Lección ${l.n} · ${l.min} min</div><b>${l.t}</b><span class="d">${l.sub||''}</span></a>`).join('');
+}});
+
+/* ============ LECCIÓN 1: REPASO ============ */
+LESSONS.push({id:'repaso',n:1,t:'Cálculo 1 en 10 minutos',sub:'Derivada, exponencial, integral',min:12,
+goals:['Ver la [[derivada]] como pendiente y como rapidez de cambio.','Usar las reglas de derivación que se necesitan después.','Entender la [[integral]] como acumulación y el porqué del “+C”.'],
+html:R`
+<p class="lead">Una ecuación diferencial habla de <b>derivadas</b> y se resuelve con <b>integrales</b>. Aquí repasamos solo lo que vas a usar.</p>
+
+<h2>1.1 La función y su derivada</h2>
+<p>Una [[funcion|función]] \(y=f(t)\) asigna a cada \(t\) una salida. Si un auto recorre 120 km en 2 h, su velocidad <i>promedio</i> es 60 km/h; pero el velocímetro marca la velocidad <i>en este instante</i>. Ese velocímetro es la [[derivada]].</p>
+<p>Para medirla: tomas dos instantes \(t\) y \(t+\Delta t\) y calculas \(\dfrac{y(t+\Delta t)-y(t)}{\Delta t}\), la pendiente de la [[secante]]. Luego acortas \(\Delta t\) hasta que la secante se vuelve la [[tangente]]. Eso es un [[limite|límite]]:</p>
+${EQ(R`y'(t)=\lim_{\Delta t\to0}\frac{y(t+\Delta t)-y(t)}{\Delta t}`)}
+<div id="v-sec"></div>
+${NOTA('why','¿Por qué hace falta el límite?','<p>No puedes dividir un cambio entre un intervalo de duración <b>cero</b> (da 0/0). El truco es medir en intervalos cada vez más cortos y mirar a qué valor tienden las medidas. Con \\(y=t^2\\) en \\(t=1\\) la secante da \\(2+\\Delta t\\): 3; 2,5; 2,1; 2,01… → <b>2</b>.</p>')}
+
+<h2>1.2 Reglas que vas a usar</h2>
+<p>Nadie deriva con el límite cada vez. Estas reglas salen de él: {{m:reglas|Ver la tabla de reglas}}. Las dos clave para ecuaciones diferenciales son la [[regla_producto|regla del producto]] y la [[regla_cadena|regla de la cadena]].</p>
+<h3>La exponencial</h3>
+<p>La [[exponencial|función exponencial]] \(e^{t}\) es igual a su propia derivada. Más en general, \((e^{at})'=a\,e^{at}\). {{m:porque_e|¿Por qué existe el número e?}} Su inversa es el [[ln|logaritmo natural]].</p>
+
+<h2>1.3 La integral: acumular</h2>
+<p>La [[integral]] es la operación inversa: si conoces la velocidad en cada instante, la integral te da la distancia total. Geométricamente sumas áreas de rectángulos delgados de altura \(f(t)\) y ancho \(dt\). Mientras más delgados, mejor:</p>
+<div id="v-rie"></div>
+<p>El símbolo \(\int f(t)\,dt\) se lee “suma de \(f(t)\) por \(dt\)”. {{m:dintegral|¿Qué es esa dt?}} Una [[antiderivada]] de \(f\) es una función \(F\) con \(F'=f\); el <b>Teorema Fundamental del Cálculo</b> dice \(\int_a^b f\,dt=F(b)-F(a)\). Tabla: {{m:tablaint|integrales básicas y por partes}}.</p>
+${NOTA('why','¿Por qué aparece “+C”?','<p>Porque \\(t^2+3\\), \\(t^2\\) y \\(t^2-7\\) tienen la misma derivada. Al ir hacia atrás no sabes qué constante había. {{m:cmas|Ver la explicación completa}}</p>')}
+${NOTA('ia','En IA y datos','<p><b>Derivada:</b> entrenar un modelo es minimizar un error \\(L(w)\\); la derivada \\(dL/dw\\) es la pendiente del terreno y el descenso de gradiente da pasos cuesta abajo (\\(w\\leftarrow w-\\eta\\,dL/dw\\)). La <b>retropropagación</b> es la regla de la cadena aplicada capa por capa. <b>Integral:</b> la probabilidad de que una variable continua caiga entre \\(a\\) y \\(b\\) es el área \\(\\int_a^b f(x)\\,dx\\), y la métrica AUC es un área bajo una curva.</p>')}
+`,
+init(root){
+  /* secante -> tangente */
+  const F={'t²':{f:t=>t*t,d:t=>2*t,x:[-0.5,3.5],y:[-1,12],t0:1,r:[0,3]},
+           't³':{f:t=>t*t*t,d:t=>3*t*t,x:[-0.5,2.5],y:[-2,16],t0:1,r:[0,2]},
+           'sen t':{f:Math.sin,d:Math.cos,x:[0,7],y:[-1.6,1.6],t0:1,r:[0,6]},
+           'eᵗ':{f:Math.exp,d:Math.exp,x:[-1,3],y:[-1,22],t0:0.5,r:[-0.5,2.5]}};
+  let key='t²';
+  const hv=viz($('#v-sec',root),'Simulador: de la secante a la tangente');
+  const top=row(hv);
+  top.innerHTML='<span>Función:</span>';
+  const sel=htmlEl('select',null,Object.keys(F).map(k=>`<option>${k}</option>`).join(''));top.appendChild(sel);
+  const pl=htmlEl('div');hv.appendChild(pl);
+  const c=row(hv);
+  const T0=ctl(c,{label:'t',min:0,max:3,step:0.05,value:1,dec:2,on:()=>draw()});
+  const E=ctl(c,{label:'Δt',min:0,max:3,step:0.01,value:0.3,fmtv:e=>fmt(2*Math.pow(10,-e),3),on:()=>draw()});
+  const ro=readout(hv);
+  let P;
+  function build(){const d=F[key];pl.innerHTML='';P=Plot(pl,{xmin:d.x[0],xmax:d.x[1],ymin:d.y[0],ymax:d.y[1],xl:'t',yl:'y'});T0.inp.min=d.r[0];T0.inp.max=d.r[1];T0.set(d.t0);draw();}
+  function draw(){
+    const d=F[key],t0=T0.get(),dt=2*Math.pow(10,-E.get()),y0=d.f(t0),y1=d.f(t0+dt),m=(y1-y0)/dt,mt=d.d(t0);
+    P.clear();P.fn(d.f,'cv k');
+    P.line(d.x[0],y0+mt*(d.x[0]-t0),d.x[1],y0+mt*(d.x[1]-t0),'cv b d');
+    P.line(d.x[0],y0+m*(d.x[0]-t0),d.x[1],y0+m*(d.x[1]-t0),'cv');
+    P.pt(t0,y0,'pt k');P.pt(t0+dt,y1,'pt');
+    P.text(d.x[0]+(d.x[1]-d.x[0])*0.03,d.y[1]-(d.y[1]-d.y[0])*0.07,'naranja: secante · azul punteada: tangente','lb m');
+    ro([{l:'Δt',v:fmt(dt,3)},{l:'pendiente secante',v:fmt(m,4)},{l:'derivada exacta',v:fmt(mt,4),c:'ok'},{l:'diferencia',v:fmt(Math.abs(m-mt),4)}]);
+  }
+  sel.onchange=()=>{key=sel.value;build();};
+  build();
+
+  /* Riemann */
+  const rv=viz($('#v-rie',root),'Simulador: el área bajo la parábola');
+  const r0=row(rv);let meth='izq';
+  seg(r0,[{v:'izq',l:'Izquierda'},{v:'med',l:'Punto medio'},{v:'der',l:'Derecha'}],'izq',v=>{meth=v;drawR();});
+  const Q=Plot(rv,{xmin:0,xmax:2.1,ymin:0,ymax:4.4,xl:'t',yl:'y = t²'});
+  const r1=row(rv);
+  const N=ctl(r1,{label:'n',min:1,max:100,step:1,value:8,dec:0,on:()=>drawR()});
+  const rr=readout(rv);
+  function drawR(){
+    const n=N.get(),w=2/n;let S=0;Q.clear();
+    for(let i=0;i<n;i++){const a=i*w,x=meth==='izq'?a:meth==='der'?a+w:a+w/2,h=x*x;S+=h*w;Q.rect(a,0,a+w,h,'fill');}
+    Q.fn(t=>t*t,'cv k');
+    rr([{l:'rectángulos',v:n},{l:'ancho dt',v:fmt(w,4)},{l:'suma',v:fmt(S,4)},{l:'exacto 8/3',v:fmt(8/3,4),c:'ok'},{l:'error',v:fmt(Math.abs(S-8/3),4)}]);
+  }
+  drawR();
+},
+quiz:[
+ {q:R`La derivada de \(f(t)=3t^2-5t+2\) es…`,opts:[R`\(6t-5\)`,R`\(3t-5\)`,R`\(6t^2-5t\)`,R`\(6t+2\)`],ans:0,why:R`Potencia: \((3t^2)'=6t\); \((-5t)'=-5\); la constante 2 desaparece.`},
+ {q:R`La derivada de \(e^{-2t}\) es…`,opts:[R`\(e^{-2t}\)`,R`\(-2e^{-2t}\)`,R`\(-2te^{-2t}\)`,R`\(2e^{-2t}\)`],ans:1,why:R`\((e^{at})'=a\,e^{at}\) con \(a=-2\). Error típico: olvidar el factor \(-2\) que sale de la regla de la cadena.`},
+ {q:R`\(\int(4t^3-2t)\,dt=\)`,opts:[R`\(12t^2-2+C\)`,R`\(t^4-t^2+C\)`,R`\(t^4-t^2\)`,R`\(4t^4-2t^2+C\)`],ans:1,why:R`Cada término sube una potencia y se divide entre ella: \(4t^4/4=t^4\), \(2t^2/2=t^2\). Y no olvides el \(+C\).`},
+ {q:R`Al achicar \(\Delta t\), la pendiente de la secante se acerca a…`,opts:['la pendiente de la tangente (la derivada)','cero','infinito','el área bajo la curva'],ans:0,why:'Esa es justamente la definición de derivada como límite.'}
+]});
+
+/* ============ LECCIÓN 2: ¿QUÉ ES UNA EDO? ============ */
+LESSONS.push({id:'edo',n:2,t:'¿Qué es una ecuación diferencial?',sub:'Notación y cómo modelar',min:15,
+goals:['Distinguir una ecuación algebraica de una diferencial.','Leer cada símbolo: \\(y\\), \\(y\'\\), \\(\\Delta\\), \\(d\\), \\(\\partial\\).','Pasar de una frase (“mientras más hay, más rápido baja”) a una ecuación.'],
+html:R`
+<h2>2.1 La incógnita es una función</h2>
+<p>En \(2x+3=11\) la incógnita es un <b>número</b> (\(x=4\)). En una ecuación diferencial la incógnita es una <b>función</b> \(y(t)\), y la ecuación relaciona esa función con sus [[derivada|derivadas]]. Si solo aparece una variable independiente, es una [[edo|EDO]] (ordinaria).</p>
+<h3>¿Por qué existen?</h3>
+<p>En la naturaleza, y también en los datos, es casi siempre más fácil saber <b>cómo cambia</b> algo que saber cuánto vale. Las leyes se enuncian como reglas de cambio:</p>
+<table class="t"><tr><th>Fenómeno</th><th>Lo que sabemos</th><th>Ecuación</th></tr>
+<tr><td>Un fármaco sale de la sangre</td><td>sale más rápido mientras más hay</td><td>\(y'=-ky\)</td></tr>
+<tr><td>Una población crece</td><td>crece en [[proporcional|proporción]] a su tamaño</td><td>\(P'=rP\)</td></tr>
+<tr><td>Un café se enfría</td><td>según su diferencia con el aire</td><td>\(T'=-k(T-T_{aire})\)</td></tr>
+<tr><td>Un modelo aprende</td><td>los parámetros bajan por el error</td><td>\(\theta'=-\nabla L(\theta)\)</td></tr></table>
+
+<h2>2.2 Notación: qué significa cada símbolo</h2>
+<p>Toca cada símbolo para ver qué es:</p>
+<div id="v-not"></div>
+
+<h2>2.3 Del fenómeno a la ecuación, paso a paso</h2>
+<p>Situación: tenemos <b>100 unidades</b> de una sustancia (por ejemplo, mg de un fármaco en la sangre). Observamos que <i>mientras más hay, más rápido disminuye</i>. Traduzcamos eso a matemáticas.</p>
+<div id="st-model"></div>
+${NOTA('why','¿Por qué “proporcional a lo que hay”?','<p>Cada unidad de sustancia tiene la misma probabilidad de salir en cada instante. Con el doble de unidades, sale el doble por segundo. Por eso \\(y\'\\) es un múltiplo de \\(y\\): \\(y\'=c\\,y\\).</p>')}
+<h3>Pruébalo: el simulador de decaimiento</h3>
+<p>Mueve \(y_0\) y \(k\). <b>Arrastra sobre la gráfica</b> para elegir un instante: verás la tangente en ese punto. Fíjate en la relación clave: la pendiente es siempre \(-k\) veces la altura.</p>
+<div id="v-dec"></div>
+${NOTA('key','La ecuación del decaimiento','<p>\\(y\'=-ky\\) con \\(y(0)=y_0\\) tiene la solución \\(y(t)=y_0\\,e^{-kt}\\). Comprobación: \\(y\'=-k\\,y_0e^{-kt}=-k\\,y\\) ✓. La [[vida_media|vida media]] es \\(\\ln2/k\\): cada vez que pasa ese tiempo, queda la mitad.</p>')}
+${NOTA('ia','En IA: la tasa de aprendizaje decae así','<p>Para entrenar suele empezarse con pasos grandes y reducirlos. Un esquema común es \\(\\eta(t)=\\eta_0\\,e^{-kt}\\), la solución de \\(\\eta\'=-k\\eta\\). Para bajar al 10 % en \\(T=100\\) épocas: \\(k=\\ln10/100\\approx0{,}023\\). El mismo patrón da menos peso a datos viejos: un dato de hace \\(\\Delta t\\) días vale \\(e^{-k\\Delta t}\\).</p>')}
+`,
+init(root){
+  /* notación */
+  const nv=viz($('#v-not',root),'Glosario de símbolos');
+  const S=[
+   ['y(t)',R`La <b>función incógnita</b>: el valor de la cantidad en el instante \(t\). Es lo que buscamos.`],
+   ['y′',R`Notación de Lagrange (“y prima”): la derivada de \(y\) respecto a \(t\), o sea <b>la rapidez con que \(y\) cambia</b> por cada unidad de \(t\).`],
+   ['dy/dt',R`Notación de Leibniz: lo mismo que \(y'\). Se lee “derivada de y respecto a t”. <b>No es una fracción que se simplifique</b>: es un solo símbolo (aunque, como verás, se puede manipular como fracción en separables).`],
+   ['y″',R`Derivada de la derivada: cómo cambia la rapidez. En física, la aceleración.`],
+   ['Δ',R`Letra griega delta mayúscula: un cambio <b>finito</b>, medible con regla. Ej.: \(\Delta t=0{,}5\) horas.`],
+   ['d',R`Una “d” normal: el mismo cambio hecho <b>infinitamente pequeño</b>. \(dy\) y \(dt\) son los pedacitos que se obtienen cuando \(\Delta y\) y \(\Delta t\to0\).`],
+   ['∂',R`“d redonda”. <b>No es letra griega</b>, es una d estilizada. Se usa cuando la función depende de <i>varias</i> variables y derivas respecto a una dejando las otras fijas (derivada parcial). Aparece en las EDP.`],
+   ['k, r, …',R`<b>Parámetros</b>: números fijos que describen el fenómeno (rapidez de decaimiento, tasa de crecimiento…).`]];
+  const rw=row(nv);const box=htmlEl('div',{class:'nota key'},'');box.style.marginTop='12px';
+  S.forEach((s,i)=>{const b=htmlEl('button',{type:'button',class:'mbtn'},s[0]);b.style.setProperty('--x','');b.onclick=()=>{box.innerHTML=`<h5>${s[0]}</h5><p>${s[1]}</p>`;typeset(box);};rw.appendChild(b);});
+  nv.appendChild(box);box.innerHTML='<h5>Toca un símbolo</h5><p>Aquí aparece su significado.</p>';
+
+  /* stepper */
+  Stepper($('#st-model',root),'Modelar el decaimiento',[
+   {say:'<b>Nombrar las cantidades.</b> \\(t\\) es el tiempo; \\(y(t)\\) es la cantidad presente en el instante \\(t\\); \\(k>0\\) será una constante que luego se determina.'},
+   {say:'<b>Traducir “qué tan rápido cambia”.</b> La rapidez de cambio de \\(y\\) es su derivada.',eq:"y'"},
+   {say:'<b>Traducir “mientras más hay, más rápido”.</b> Decir que la rapidez es <i>proporcional</i> a lo que hay es:',eq:"y'=c\\,y"},
+   {say:'<b>Fijar el signo.</b> La cantidad <i>disminuye</i>, así que \\(y\'<0\\). Como \\(y>0\\), la constante \\(c\\) debe ser negativa: escribimos \\(c=-k\\) con \\(k>0\\).',eq:"c=-k"},
+   {say:'<b>Resultado: la ecuación diferencial.</b> Dice “la rapidez de cambio es \\(-k\\) veces lo que hay”.',eq:"y'=-k\\,y"},
+   {say:'<b>Comprobar con una función.</b> Probemos \\(y=y_0e^{-kt}\\): al derivar sale \\(y\'=-k\\,y_0e^{-kt}\\), que es \\(-k\\,y\\) ✓. Con \\(y_0=100\\) y \\(k=0{,}5\\): \\(y(1)=60{,}65\\), \\(y(2)=36{,}79\\), \\(y(10)=0{,}674\\).',eq:"y(t)=100\\,e^{-0{,}5\\,t}"}
+  ]);
+
+  /* decaimiento */
+  const hv=viz($('#v-dec',root),'Simulador: el decaimiento exponencial');
+  const P=Plot(hv,{xmin:0,xmax:10,ymin:0,ymax:105,xl:'t',yl:'y(t)'});
+  const c=row(hv);let ts=2;
+  const Y0=ctl(c,{label:'y₀',min:20,max:100,step:1,value:100,dec:0,on:()=>draw()});
+  const K=ctl(c,{label:'k',min:0.1,max:1.5,step:0.01,value:0.5,dec:2,on:()=>draw()});
+  const ro=readout(hv);
+  function draw(){
+    const y0=Y0.get(),k=K.get(),f=t=>y0*Math.exp(-k*t),y=f(ts),m=-k*y,th=Math.log(2)/k;
+    P.clear();P.fn(f,'cv');
+    if(th<10){P.line(th,0,th,y0/2,'cv m dot');P.line(0,y0/2,th,y0/2,'cv m dot');P.pt(th,y0/2,'pt g');P.text(th,y0/2,'mitad: t = '+fmt(th,3),'lb g','start',8,-8);}
+    const h=1.6;P.line(ts-h,y-m*h,ts+h,y+m*h,'cv b');P.pt(ts,y,'pt b');
+    P.text(ts,y,'pendiente '+fmt(m,2),'lb b','start',10,-12);
+    ro([{l:'t',v:fmt(ts,2)},{l:'y(t)',v:fmt(y,2)},{l:'y′ = −k·y',v:fmt(-k,2)+' · '+fmt(y,2)+' = '+fmt(m,2),c:'ok'},{l:'vida media',v:fmt(th,3)}]);
+  }
+  P.pointer((tp,x)=>{ts=clamp(x,0,9.5);draw();});
+  draw();
+},
+quiz:[
+ {q:R`“La temperatura de un objeto <b>baja</b> con una rapidez proporcional a su diferencia con el ambiente.” La ecuación es…`,opts:[R`\(T'=k\,(T-T_a)\) con \(k>0\)`,R`\(T'=-k\,(T-T_a)\) con \(k>0\)`,R`\(T=-k\,(T-T_a)\)`,R`\(T'=-k\,T_a\)`],ans:1,why:R`Si \(T>T_a\), el objeto se enfría: \(T'<0\). Con \(-k(T-T_a)\) y \(k>0\), el signo es negativo. Y debe ser una ecuación para \(T'\), la <i>rapidez</i> de cambio.`},
+ {q:'En una ecuación diferencial ordinaria, la incógnita es…',opts:['un número','una función','una derivada conocida','una constante C'],ans:1,why:'Buscamos la función y(t) cuya derivada cumple la regla. Un número no “cambia con el tiempo”.'},
+ {q:R`En \(y'=-0{,}5\,y\), cuando \(y=40\) la rapidez de cambio vale…`,opts:['40','−0,5','−20','20'],ans:2,why:R`\(y'=-0{,}5\cdot40=-20\): la cantidad baja 20 unidades por unidad de tiempo en ese instante.`},
+ {q:'¿Qué distingue Δt de dt?',opts:['Nada, son sinónimos','Δt es un cambio finito; dt es el mismo cambio infinitamente pequeño','dt es mayor','Δt solo se usa en física'],ans:1,why:'Δt se puede medir; dt es el límite cuando Δt tiende a 0. La derivada es el cociente de esos cambios infinitesimales.'}
+]});
+
+/* ============ LECCIÓN 3: CLASIFICACIÓN ============ */
+LESSONS.push({id:'clasif',n:3,t:'Clasificar antes de resolver',sub:'Tipo, orden y linealidad',min:8,
+goals:['Decidir si una ecuación es EDO o EDP.','Hallar su [[orden]].','Reconocer si es [[lineal]] o no lineal.'],
+html:R`
+<p class="lead">Antes de resolver, se <b>clasifica</b>. Porque el tipo decide el método. Tres preguntas bastan:</p>
+<div class="cards">
+<div class="mini"><div class="k">Pregunta 1</div><b>¿EDO o EDP?</b><span class="d">¿La incógnita depende de <b>una</b> variable ([[edo|EDO]]) o de <b>varias</b> ([[edp|EDP]], con \(\partial\))?</span></div>
+<div class="mini"><div class="k">Pregunta 2</div><b>¿Qué orden tiene?</b><span class="d">La derivada <b>más alta</b>: \(y'\) → 1, \(y''\) → 2, \(y'''\) → 3.</span></div>
+<div class="mini"><div class="k">Pregunta 3</div><b>¿Es lineal?</b><span class="d">\(y\) y sus derivadas solo a la 1.ª potencia, sin productos entre ellas ni dentro de \(\sin y\), \(y^2\)…</span></div></div>
+${NOTA('warn','Ojo con “lineal”','<p>Lineal se refiere a <b>y y sus derivadas</b>, no a \\(t\\). La ecuación \\(t\\,y\'+2y=t^2\\) es lineal aunque tenga \\(t\\) y \\(t^2\\): los coeficientes pueden depender de \\(t\\). En cambio \\(y\'=y^2\\) no es lineal por \\(y^2\\).</p>')}
+<h2>Practica: clasifica 8 ecuaciones</h2>
+<p>Elige las tres respuestas de cada fila y pulsa <b>Comprobar</b>.</p>
+<div id="v-cls"></div>
+<h2>Por qué importa</h2>
+<table class="t"><tr><th>Tipo</th><th>Herramienta</th><th>Lección</th></tr>
+<tr><td>1.er orden, <b>separable</b></td><td>Separar variables e integrar</td><td>6</td></tr>
+<tr><td>1.er orden, <b>lineal</b></td><td>Factor integrante</td><td>7</td></tr>
+<tr><td>2.º orden lineal, coef. constantes</td><td>Ecuación característica</td><td>11</td></tr>
+<tr><td>No lineal sin fórmula</td><td>Campo de direcciones y métodos numéricos</td><td>5 y 9</td></tr></table>
+${NOTA('ia','En IA','<p>Las redes neuronales son sistemas <b>no lineales</b> (por las funciones de activación). Por eso no hay fórmula para “resolver” su entrenamiento: se usan métodos numéricos, como el descenso de gradiente. Las ecuaciones <b>lineales</b>, en cambio, sí tienen solución exacta: por eso son la base para entender estabilidad y velocidad de convergencia.</p>')}
+`,
+init(root){
+  const D=[
+   ["y'=-3y",'EDO',1,'Lineal','Una sola variable, derivada de 1.er orden, \\(y\\) aparece solo a la 1.ª potencia.'],
+   ["y''+4y=0",'EDO',2,'Lineal','Mayor derivada \\(y\'\'\\): segundo orden. Lineal en \\(y\\) y \\(y\'\'\\).'],
+   ["y'=y^2-t",'EDO',1,'No lineal','Tiene \\(y^2\\): no es lineal.'],
+   ["\\dfrac{\\partial u}{\\partial t}=4\\dfrac{\\partial^2u}{\\partial x^2}",'EDP',2,'Lineal','\\(u\\) depende de \\(x\\) y \\(t\\) (derivadas parciales): EDP. La derivada más alta es de 2.º orden. Es la ecuación del calor.'],
+   ["y''+\\sin(y)=0",'EDO',2,'No lineal','\\(\\sin(y)\\) mete \\(y\\) dentro de una función no lineal. Es la ecuación del péndulo.'],
+   ["t\\,y'+2y=t^2",'EDO',1,'Lineal','Los coeficientes \\(t\\) y \\(2\\) pueden depender de \\(t\\). \\(y\\) y \\(y\'\\) están a la 1.ª potencia.'],
+   ["(y')^3+y=0",'EDO',1,'No lineal','\\(y\'\\) está elevada al cubo: no es lineal. Ojo: el orden es 1, no 3.'],
+   ["y'''-y'=e^{t}",'EDO',3,'Lineal','Tercera derivada: orden 3. Lineal en \\(y\\) (el \\(e^t\\) es solo un término fuente).']];
+  const v=viz($('#v-cls',root),'Clasificador');
+  const tb=htmlEl('table',{class:'t cls'});
+  tb.innerHTML='<tr><th>Ecuación</th><th>Tipo</th><th>Orden</th><th>Linealidad</th><th></th></tr>'+D.map((d,i)=>`<tr data-i="${i}"><td>\\(${d[0]}\\)</td><td><select><option value="">—</option><option>EDO</option><option>EDP</option></select></td><td><select><option value="">—</option><option>1</option><option>2</option><option>3</option></select></td><td><select><option value="">—</option><option>Lineal</option><option>No lineal</option></select></td><td class="res"></td></tr>`).join('');
+  v.appendChild(tb);
+  const bar=row(v);const b=htmlEl('button',{type:'button',class:'btn sm'},'Comprobar');const r=htmlEl('button',{type:'button',class:'btn sm sec'},'Reiniciar');bar.append(b,r);
+  const sc=htmlEl('span',{class:'score',style:'font-weight:700;color:var(--ortx)'});bar.appendChild(sc);
+  b.onclick=()=>{let ok=0;$$('tr[data-i]',tb).forEach(tr=>{const i=+tr.dataset.i,d=D[i],s=$$('select',tr),a=[s[0].value,s[1].value,s[2].value],good=a[0]===d[1]&&a[1]===String(d[2])&&a[2]===d[3];if(good)ok++;const res=$('.res',tr);res.innerHTML=good?'<span class="okc">✓ Correcto</span>':`<span class="nok">✗</span> ${d[1]}, orden ${d[2]}, ${d[3].toLowerCase()}. ${d[4]}`;typeset(res);});sc.textContent=`${ok} de ${D.length}`;};
+  r.onclick=()=>{$$('select',tb).forEach(s=>s.value='');$$('.res',tb).forEach(x=>x.innerHTML='');sc.textContent='';};
+},
+quiz:[
+ {q:R`¿Cuál es el orden de \((y')^3+y=0\)?`,opts:['1','2','3','No tiene'],ans:0,why:R`El orden es la derivada <b>más alta</b>, no la potencia. Aparece solo \(y'\): orden 1 (aunque esté al cubo, lo que la hace no lineal).`},
+ {q:R`¿Cuál de estas es lineal?`,opts:[R`\(y'=y^2\)`,R`\(y'=\sin(y)\)`,R`\(y'+t\,y=t^2\)`,R`\(y\,y'=1\)`],ans:2,why:R`En \(y'+ty=t^2\), \(y\) y \(y'\) están a la 1.ª potencia y sin multiplicarse entre sí; \(t\) es un coeficiente. Las demás tienen \(y^2\), \(\sin y\) o \(y\,y'\).`}
+]});
+
+/* helper: tabla de preguntas sí/no */
+function yesno(host,items){
+  const tb=htmlEl('table',{class:'t'});
+  tb.innerHTML='<tr><th>Ecuación</th><th>¿Es separable?</th><th></th></tr>'+items.map((d,i)=>`<tr data-i="${i}"><td>\\(${d.tex}\\)</td><td><div class="seg"><button type="button" data-a="1">Sí</button><button type="button" data-a="0">No</button></div></td><td class="res" style="font-size:14px"></td></tr>`).join('');
+  host.appendChild(tb);
+  $$('tr[data-i]',tb).forEach(tr=>{const d=items[+tr.dataset.i];$$('button',tr).forEach(b=>b.onclick=()=>{const good=(b.dataset.a==='1')===d.ans;$$('button',tr).forEach(x=>x.classList.remove('on'));b.classList.add('on');const r=$('.res',tr);r.innerHTML=(good?'<span style="color:var(--green);font-weight:700">✓</span> ':'<span style="color:var(--red);font-weight:700">✗</span> ')+d.why;typeset(r);});});
+  typeset(tb);
+}
+
+/* ============ LECCIÓN 4: SOLUCIONES ============ */
+LESSONS.push({id:'soluciones',n:4,t:'Soluciones, la constante C y el valor inicial',sub:'Familia de curvas y PVI',min:15,
+goals:['Comprobar si una función es [[solucion|solución]] (derivar, sustituir, comparar).','Entender por qué hay infinitas soluciones y qué es la [[solgeneral|solución general]].','Resolver un [[pvi|problema de valor inicial]] y saber cuándo hay [[unicidad|unicidad]].'],
+html:R`
+<h2>4.1 ¿Qué significa “resolver”?</h2>
+<p>Una [[solucion|solución]] es una función que, al <b>sustituirla</b> en la ecuación, la vuelve verdadera. Hay tres pasos mecánicos: <b>derivar</b>, <b>sustituir</b> y <b>comparar</b>. Pruébalo con la ecuación \(y'=2y\): toca cada candidata y mira qué pasa.</p>
+<div id="v-ver"></div>
+${NOTA('why','¿Por qué varias funciones sirven?','<p>Fíjate: \\(e^{2t}\\), \\(5e^{2t}\\) y \\(-3e^{2t}\\) son todas soluciones. La ecuación solo dice “la rapidez es el doble de la altura”, y esa regla no fija <i>cuán alta</i> empieza la curva. Eso nos lleva directo a la constante \\(C\\).</p>')}
+
+<h2>4.2 La familia de soluciones y la constante C</h2>
+<p>Resolvamos lo más sencillo: \(y'=2t\). Buscamos una función cuya derivada sea \(2t\). Sirve \(t^2\), pero también \(t^2+3\) y \(t^2-7\). Integrando:</p>
+${EQ(R`y=\int 2t\,dt=t^2+C`)}
+<p>Una ecuación diferencial no describe <b>una</b> curva, sino una <b>familia</b>, una por cada valor de \(C\): es la [[solgeneral|solución general]]. {{m:cmas|¿Por qué +C?}}</p>
+<div id="v-fam"></div>
+${NOTA('key','Regla práctica','<p>Una EDO de orden \\(n\\) tiene \\(n\\) constantes libres en su solución general. La de primer orden tiene una (\\(C\\)); la de segundo orden, dos.</p>')}
+
+<h2>4.3 El problema de valor inicial</h2>
+<p>En un problema real no quieres toda la familia: quieres <b>la</b> curva que pasa por lo que observaste. Esa observación es la <b>condición inicial</b> \(y(t_0)=y_0\). EDO + condición inicial = [[pvi|problema de valor inicial]] (PVI).</p>
+<table class="t"><tr><th>Receta del PVI</th></tr><tr><td><b>1.</b> Halla la solución general con \(C\). <b>2.</b> Sustituye \(t_0\) y \(y_0\). <b>3.</b> Despeja \(C\). <b>4.</b> Escribe la [[solparticular|solución particular]].</td></tr></table>
+<p><b>Ejemplo:</b> \(y'=2t\), \(y(1)=4\). General: \(y=t^2+C\). Sustituyo: \(4=1+C\), luego \(C=3\) y \(y=t^2+3\). <i>(En el simulador de arriba, haz clic en el punto (1, 4).)</i></p>
+${NOTA('warn','Cuidado','<p>La condición inicial se aplica <b>al final</b>, sobre la solución general con \\(C\\). Si la aplicas antes de integrar, pierdes la constante.</p>')}
+
+<h2>4.4 ¿Existe la solución? ¿Es única?</h2>
+<p>Idea (sin memorizar el teorema): si el lado derecho es “bien portado” cerca de un punto, por ese punto pasa <b>una y solo una</b> solución. Consecuencia visual: <b>las curvas solución nunca se cruzan</b>. {{m:unicidad_t|Ver el teorema}}</p>
+<p>Pero si el lado derecho no es bien portado, puede fallar. Mira \(y'=3y^{2/3}\) con \(y(0)=0\): ¡tiene infinitas soluciones! Mueve el deslizador.</p>
+<div id="v-uni"></div>
+${NOTA('ia','En IA','<p>La unicidad es lo que hace <b>predecible</b> a un modelo dinámico: dado el estado inicial (\\(h_0\\), la entrada), existe un único futuro. Los resolvedores de las Neural ODEs exigen un lado derecho “bien portado” (Lipschitz) precisamente por esto: si se pierde la unicidad, el modelo deja de ser una función bien definida.</p>')}
+`,
+init(root){
+  /* verificación */
+  const C=[
+   {y:'e^{2t}',yp:'2e^{2t}',r:'2e^{2t}',ok:true,n:'Los dos lados coinciden: es solución.'},
+   {y:'5e^{2t}',yp:'10e^{2t}',r:'10e^{2t}',ok:true,n:'Un múltiplo de una solución también es solución (la ecuación es lineal).'},
+   {y:'e^{t}',yp:'e^{t}',r:'2e^{t}',ok:false,n:'\\(e^t\\neq2e^t\\): no es solución. Le falta el “2” en el exponente.'},
+   {y:'t^2',yp:'2t',r:'2t^2',ok:false,n:'\\(2t\\neq2t^2\\): no es solución.'},
+   {y:'-3e^{2t}',yp:'-6e^{2t}',r:'-6e^{2t}',ok:true,n:'Coinciden: es solución. Con \\(C=-3\\).'}];
+  const v=viz($('#v-ver',root),'Verifica si es solución');
+  const rw=row(v);const out=htmlEl('div',{class:'nota why'},'<h5>Elige una candidata</h5><p>Aquí verás los tres pasos.</p>');out.style.marginTop='12px';
+  C.forEach(c=>{const b=htmlEl('button',{type:'button',class:'btn sm sec'},'');b.innerHTML=`\\(y=${c.y}\\)`;b.onclick=()=>{out.className='nota '+(c.ok?'key':'warn');out.innerHTML=`<h5>${c.ok?'✓ Sí es solución':'✗ No es solución'}</h5><p><b>1. Derivar:</b> \\(y'=${c.yp}\\)<br><b>2. Sustituir en el lado derecho:</b> \\(2y=${c.r}\\)<br><b>3. Comparar:</b> ${c.n}</p>`;typeset(out);};rw.appendChild(b);});
+  v.appendChild(out);typeset(v);
+
+  /* familia */
+  const fv=viz($('#v-fam',root),'Simulador: la familia de soluciones');
+  const P=Plot(fv,{xmin:-3,xmax:3,ymin:-6,ymax:10,xl:'t',yl:'y'});
+  const c=row(fv);let t0=1,y0=4,tang=true;
+  const Cc=ctl(c,{label:'C',min:-5,max:5,step:0.1,value:3,dec:1,on:()=>{y0=t0*t0+Cc.get();draw();}});
+  const sg=row(fv);const tb=htmlEl('label',{style:'font-size:14px'},'<input type="checkbox" checked> mostrar tangentes en t = 1');sg.appendChild(tb);
+  $('input',tb).onchange=e=>{tang=e.target.checked;draw();};
+  const ro=readout(fv);
+  fv.appendChild(htmlEl('p',{class:'hint'},'Haz clic en la gráfica para elegir una condición inicial (t₀, y₀): C se calcula solo.'));
+  function draw(){
+    const Cv=y0-t0*t0;Cc.set(clamp(Cv,-5,5));
+    P.clear();
+    const th2=Math.atan(2*(P.H/16)/(P.W/6));for(let k=-5;k<=5;k++){P.fn(t=>t*t+k,'cv m th');if(tang)P.seg(1,1+k,20*Math.cos(th2),20*Math.sin(th2),'cv b');}
+    P.fn(t=>t*t+Cv,'cv');P.pt(t0,y0,'pt');
+    P.text(t0,y0,'('+fmt(t0,1)+'; '+fmt(y0,1)+')','lb o','start',10,-10);
+    ro([{l:'Ecuación',v:'y′ = 2t'},{l:'Condición inicial',v:'y('+fmt(t0,1)+') = '+fmt(y0,1)},{l:'C = y₀ − t₀²',v:fmt(Cv,2),c:'ok'},{l:'Solución',v:'y = t² '+(Cv<0?'− ':'+ ')+fmt(Math.abs(Cv),2)}]);
+  }
+  P.pointer((tp,x,y)=>{t0=clamp(x,-3,3);y0=clamp(y,-6,10);draw();});
+  draw();
+
+  /* unicidad */
+  const uv=viz($('#v-uni',root),'Simulador: infinitas soluciones por el mismo punto');
+  const Q=Plot(uv,{xmin:-1,xmax:3,ymin:-1,ymax:12,xl:'t',yl:'y'});
+  const uc=row(uv);
+  const Cs=ctl(uc,{label:'c',min:0,max:2.2,step:0.05,value:1,dec:2,on:()=>drawU()});
+  const ur=readout(uv);
+  function drawU(){
+    const c=Cs.get();Q.clear();
+    Q.fn(t=>0,'cv b');Q.fn(t=>t>0?t*t*t:0,'cv g d',-1,3);
+    Q.fn(t=>t<=c?0:Math.pow(t-c,3),'cv',-1,3);
+    Q.pt(0,0,'pt k');
+    Q.text(-0.9,0,'y = 0','lb b','start',0,-8);Q.text(2.1,10.2,'y = t³','lb g','end');Q.text(c,0,'se despega en t = '+fmt(c,2),'lb o','start',6,-14);
+    ur([{l:'Solución naranja',v:'0 si t ≤ '+fmt(c,2)+'; (t − '+fmt(c,2)+')³ después'},{l:'Todas cumplen',v:'y′ = 3y^(2/3), y(0) = 0',c:'bad'}]);
+  }
+  drawU();
+},
+quiz:[
+ {q:R`¿Es \(y=3e^{-t}\) solución de \(y'=-y\)?`,opts:['Sí','No'],ans:0,why:R`Derivo: \(y'=-3e^{-t}\). Y \(-y=-3e^{-t}\). Coinciden ✓.`},
+ {q:R`La solución general de \(y'=3t^2\) es…`,opts:[R`\(y=t^3\)`,R`\(y=t^3+C\)`,R`\(y=6t+C\)`,R`\(y=3t^3+C\)`],ans:1,why:R`Integrando: \(\int3t^2dt=t^3+C\). Sin \(+C\) solo tienes una curva de la familia.`},
+ {q:R`Resuelve el PVI \(y'=2t,\ y(1)=4\).`,opts:[R`\(y=t^2+3\)`,R`\(y=t^2+4\)`,R`\(y=2t+2\)`,R`\(y=t^2-3\)`],ans:0,why:R`\(y=t^2+C\); con \(t=1,y=4\): \(4=1+C\Rightarrow C=3\).`},
+ {q:'¿Cuántas constantes libres tiene la solución general de una EDO de segundo orden?',opts:['0','1','2','Infinitas'],ans:2,why:'Una por cada orden: hacen falta dos condiciones iniciales (y(0) e y′(0)) para fijar la solución. Lo verás en la lección 11.'}
+]});
+
+/* ============ LECCIÓN 5: CAMPOS DE DIRECCIONES ============ */
+LESSONS.push({id:'campos',n:5,t:'Ver sin resolver: campos de direcciones',sub:'Dibujar lo que dice la ecuación',min:12,
+goals:['Calcular la pendiente que exige la ecuación en cualquier punto.','Dibujar e interpretar un [[campo|campo de direcciones]].','Leer [[equilibrio|equilibrios]] y comportamiento a largo plazo sin resolver.'],
+html:R`
+<p class="lead">A veces no se puede resolver una ecuación. Pero siempre se puede <b>dibujar lo que dice</b>.</p>
+<h2>5.1 La idea</h2>
+<p>La ecuación \(y'=f(t,y)\) dice algo muy concreto: <b>en el punto \((t,y)\), la solución que pase por ahí debe tener pendiente \(f(t,y)\)</b>. No necesitas conocer la solución para saber esa pendiente: solo sustituyes. Si en muchos puntos dibujas un segmentito con esa pendiente, obtienes el [[campo|campo de direcciones]].</p>
+<h3>Hazlo a mano con \(y'=t-y\)</h3>
+<table class="t"><tr><th>Punto \((t,y)\)</th><th>(0, 1)</th><th>(1, 1)</th><th>(2, 0)</th><th>(0, 2)</th><th>(3, 1)</th></tr>
+<tr><td>Pendiente \(t-y\)</td><td>−1</td><td>0</td><td>2</td><td>−2</td><td>2</td></tr></table>
+<p>En \((1,1)\) la pendiente es 0 (segmento horizontal). En general es 0 en la recta \(y=t\): esas líneas de pendiente constante se llaman <b>isoclinas</b>.</p>
+
+<h2>5.2 Explora el campo</h2>
+<p>Elige una ecuación. <b>Haz clic</b> (o toca) en cualquier punto: se dibuja la solución que pasa por ahí, hacia adelante y hacia atrás. Pasa el cursor para ver la pendiente en ese punto.</p>
+<div id="v-campo"></div>
+${NOTA('key','Qué observar','<p>(1) Las curvas <b>nunca se cruzan</b> (unicidad). (2) Siguen las flechas como una hoja en un río. (3) Donde las flechas son horizontales para todo \\(t\\), hay [[equilibrio|equilibrios]] (pruébalo con \\(y\'=y(1-y)\\)). (4) Para \\(y\'=y^2-t\\) no hay fórmula elemental, pero el campo te muestra todo.</p>')}
+<h2>5.3 ¿Para qué sirve?</h2>
+<ul><li><b>Ver el comportamiento a largo plazo</b> sin resolver.</li><li><b>Detectar equilibrios</b> y su estabilidad.</li><li><b>Comprobar tus respuestas</b>: tu solución debe ser tangente a las flechas.</li><li><b>Es la base de los métodos numéricos</b> (lección 9): si no se puede resolver, se avanza siguiendo la flecha un pasito a la vez.</li></ul>
+${NOTA('ia','En IA','<p>El descenso de gradiente es exactamente esto: los parámetros \\(\\theta\\) siguen un campo de direcciones, \\(\\theta\'=-\\nabla L(\\theta)\\), que apunta siempre cuesta abajo en el paisaje de la pérdida. Entrenar es seguir las flechas con pasos de tamaño \\(\\eta\\). Lo verás en vivo en la lección 12.</p>')}
+`,
+init(root){
+  const E=[
+   {k:'t − y',tex:"y'=t-y",f:(t,y)=>t-y,b:[-1,5,-2,4]},
+   {k:'−y',tex:"y'=-y",f:(t,y)=>-y,b:[-1,5,-3,3]},
+   {k:'t·y',tex:"y'=ty",f:(t,y)=>t*y,b:[-3,3,-3,3]},
+   {k:'y(1 − y)',tex:"y'=y(1-y)",f:(t,y)=>y*(1-y),b:[0,6,-0.5,1.5]},
+   {k:'y² − t',tex:"y'=y^2-t",f:(t,y)=>y*y-t,b:[-1,4,-3,3]}];
+  let cur=0,sols=[],hov=null;
+  const v=viz($('#v-campo',root),'Simulador: campo de direcciones');
+  const top=row(v);top.innerHTML='<span>Ecuación:</span>';
+  const sel=htmlEl('select',null,E.map((e,i)=>`<option value="${i}">y′ = ${e.k}</option>`).join(''));top.appendChild(sel);
+  const clr=htmlEl('button',{type:'button',class:'btn sm sec'},'Borrar curvas');top.appendChild(clr);
+  const pl=htmlEl('div');v.appendChild(pl);
+  const ro=readout(v);let P;
+  function build(){
+    const e=E[cur];pl.innerHTML='';sols=[];
+    P=Plot(pl,{xmin:e.b[0],xmax:e.b[1],ymin:e.b[2],ymax:e.b[3],xl:'t',yl:'y'});
+    P.pointer((type,x,y)=>{if(type==='down'){sols.push([x,y]);draw();}if(type==='hover'||type==='move'){hov=[x,y];draw(true);}if(type==='leave'){hov=null;draw(true);}});
+    draw();
+  }
+  function draw(keep){
+    const e=E[cur],nx=22,ny=15;P.clear();
+    const sxs=P.W/(e.b[1]-e.b[0]),sys=P.H/(e.b[3]-e.b[2]);
+    for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
+      const t=e.b[0]+(i+0.5)*(e.b[1]-e.b[0])/nx,y=e.b[2]+(j+0.5)*(e.b[3]-e.b[2])/ny,m=e.f(t,y);
+      const th=Math.atan(m*sys/sxs),L=10;
+      const cls='cv th '+(Math.abs(m)<0.08?'m':m>0?'':'b');
+      P.seg(t,y,L*Math.cos(th),L*Math.sin(th),cls);
+    }
+    sols.forEach(s=>{P.path(Num.curve(e.f,s[0],s[1],e.b,0.02),'cv');P.pt(s[0],s[1],'pt',4.5);});
+    if(hov){const m=e.f(hov[0],hov[1]);P.pt(hov[0],hov[1],'pt b',4);ro([{l:'Punto',v:'('+fmt(hov[0],2)+'; '+fmt(hov[1],2)+')'},{l:'Pendiente f(t, y)',v:fmt(m,3),c:m>0?'ok':m<0?'bad':''}]);}
+    else ro([{l:'Ecuación',v:E[cur].tex.replace("y'","y′")},{l:'Naranja',v:'pendiente +'},{l:'Azul',v:'pendiente −'},{l:'Gris',v:'≈ 0'}]);
+  }
+  sel.onchange=()=>{cur=+sel.value;build();};
+  clr.onclick=()=>{sols=[];draw();};
+  build();
+},
+quiz:[
+ {q:R`Para \(y'=t-y\), la pendiente del campo en el punto \((2,\,2)\) es…`,opts:['4','0','−2','2'],ans:1,why:R`\(t-y=2-2=0\): el segmento es horizontal. (Está sobre la isoclina \(y=t\).)`},
+ {q:R`En \(y'=y(1-y)\), ¿en qué valores de \(y\) son horizontales <b>todas</b> las flechas?`,opts:[R`\(y=0\) y \(y=1\)`,R`Solo \(y=1\)`,R`\(y=\tfrac12\)`,'En ninguno'],ans:0,why:R`\(y(1-y)=0\) cuando \(y=0\) o \(y=1\). Son los equilibrios: soluciones constantes.`},
+ {q:'¿Pueden cruzarse dos curvas solución de y′ = f(t, y) con f “bien portada”?',opts:['Sí, siempre','No: por cada punto pasa una sola solución','Solo en equilibrios','Depende del color'],ans:1,why:'Si se cruzaran, por el punto de cruce pasarían dos soluciones distintas, violando la unicidad.'}
+]});
+
+/* ============ LECCIÓN 6: SEPARABLES ============ */
+LESSONS.push({id:'separables',n:6,t:'Ecuaciones separables',sub:'El primer método para resolver',min:18,
+goals:['Reconocer una ecuación [[separable]].','Entender por qué se puede “separar” y qué significa la d dentro de la integral.','Resolver un PVI separable de principio a fin.'],
+html:R`
+<p class="lead">Primer método para <b>resolver</b>: poner de un lado todo lo que depende de \(y\), del otro todo lo que depende de \(t\), e integrar.</p>
+<h2>6.1 ¿Cuándo se puede usar?</h2>
+<p>Una ecuación de primer orden es [[separable]] si el lado derecho es un <b>producto</b> de una función de \(t\) por una función de \(y\):</p>
+${EQ(R`y'=g(t)\,h(y)`)}
+<p>Prueba tu ojo: ¿cuáles son separables?</p>
+<div id="v-yn"></div>
+
+<h2>6.2 Por qué funciona (y qué es la “d”)</h2>
+<p>Parte de \(\dfrac{dy}{dt}=g(t)\,h(y)\). Dividiendo entre \(h(y)\) y “multiplicando por \(dt\)”:</p>
+${EQ(R`\frac{dy}{h(y)}=g(t)\,dt`)}
+<p>A la izquierda quedó solo \(y\); a la derecha, solo \(t\). Ahora integras cada lado. ¿Es legítimo tratar \(dy\) y \(dt\) como números sueltos? Como atajo sí, y hay una justificación real. Recórrela paso a paso:</p>
+<div id="st-why"></div>
+<p>{{m:dintegral|¿Qué significa la “d” dentro de la integral?}}</p>
+
+<h2>6.3 El método en 5 pasos</h2>
+<table class="t"><tr><th>#</th><th>Paso</th><th>Por qué</th></tr>
+<tr><td>1</td><td><b>Constantes:</b> si \(h(y_*)=0\), anota que \(y=y_*\) es solución.</td><td>Al dividir entre \(h(y)\) en el paso 2 podrías perderla.</td></tr>
+<tr><td>2</td><td><b>Separa:</b> \(\dfrac{dy}{h(y)}=g(t)\,dt\).</td><td>Cada variable queda con su propio diferencial.</td></tr>
+<tr><td>3</td><td><b>Integra</b> ambos lados, con <b>una sola</b> \(+C\).</td><td>Las constantes de ambos lados se combinan en una.</td></tr>
+<tr><td>4</td><td><b>Despeja</b> \(y\) si se puede.</td><td>Para tener la función explícita \(y(t)\).</td></tr>
+<tr><td>5</td><td><b>Condición inicial</b> → fija \(C\).</td><td>Elige una curva de la familia.</td></tr></table>
+
+<h2>6.4 Tres ejemplos resueltos, con gráfico</h2>
+<p>Elige un ejemplo, avanza paso a paso y mueve \(y_0\) para ver cómo cambia la curva.</p>
+<div id="v-sol"></div>
+${NOTA('warn','Errores típicos','<ul><li>Olvidar que \\(y=0\\) también es solución (se pierde al dividir entre \\(y\\)).</li><li>Poner \\(+C\\) en los dos lados (basta uno).</li><li>Olvidar el valor absoluto: \\(\\int dy/y=\\ln|y|\\).</li><li>Aplicar la condición inicial antes de despejar \\(C\\).</li></ul>')}
+${WHY('¿De dónde sale “C = ±eᶜ”?',R`<p>De \(\ln|y|=\tfrac{t^2}2+c\) aplicamos \(e^{(\cdot)}\): \(|y|=e^{c}e^{t^2/2}\). Quitar el valor absoluto da dos signos: \(y=\pm e^{c}\,e^{t^2/2}\). Como \(\pm e^c\) puede ser cualquier número distinto de 0, lo llamamos \(C\). Y si permitimos \(C=0\), recuperamos la solución constante \(y=0\). Así una sola fórmula cubre todo.</p>`)}
+${NOTA('ia','En IA: la sigmoide es una ecuación separable','<p>El modelo logístico \\(y\'=y(1-y)\\) es separable (con fracciones parciales) y su solución es \\(y=\\dfrac1{1+Ce^{-t}}\\). Con \\(C=1\\) es la <b>sigmoide</b> \\(\\sigma(t)=\\dfrac1{1+e^{-t}}\\), la activación de la regresión logística. La propia ecuación da \\(\\sigma\'=\\sigma(1-\\sigma)\\): en \\(t=0\\), \\(\\sigma=0{,}5\\) y \\(\\sigma\'=0{,}25\\). Por eso en la retropropagación la derivada de la sigmoide se calcula <b>directo desde su salida</b>, sin recalcular nada.</p>')}
+`,
+init(root){
+  yesno($('#v-yn',root),[
+   {tex:"y'=ty",ans:true,why:'Producto: \\(g=t\\), \\(h=y\\).'},
+   {tex:"y'=t-y",ans:false,why:'Es una <b>suma</b>, no un producto. (Se resuelve con factor integrante, lección 7.)'},
+   {tex:"y'=y(1-y)",ans:true,why:'\\(g=1\\), \\(h=y(1-y)\\). Separable (e igual de útil: es el modelo logístico).'},
+   {tex:"y'=\\dfrac{t^2+1}{y}",ans:true,why:'\\(g=t^2+1\\), \\(h=1/y\\): se separa como \\(y\\,dy=(t^2+1)dt\\).'},
+   {tex:"y'=y+t",ans:false,why:'Suma de \\(y\\) y \\(t\\): no se puede factorizar como producto.'}]);
+  Stepper($('#st-why',root),'Justificación con la regla de la cadena',[
+   {say:'Partimos de la ecuación original. Ya sabemos que \\(y\'=dy/dt\\).',eq:R`\frac{dy}{dt}=g(t)\,h(y)`},
+   {say:'Divide ambos lados entre \\(h(y)\\) (suponiendo \\(h(y)\\neq0\\)).',eq:R`\frac{1}{h(y)}\,\frac{dy}{dt}=g(t)`},
+   {say:'<b>Integra ambos lados respecto a \\(t\\).</b> Aquí la “d” dice: sumamos en la variable \\(t\\).',eq:R`\int\frac{1}{h(y(t))}\,y'(t)\,dt=\int g(t)\,dt`},
+   {say:'En la izquierda haz el cambio de variable \\(u=y(t)\\): entonces \\(du=y\'(t)\\,dt\\). Es la regla de la cadena al revés.',eq:R`\int\frac{1}{h(u)}\,du`},
+   {say:'Ahora \\(u\\) es solo un nombre; lo volvemos a llamar \\(y\\). Resultado: <b>separamos variables</b>, cada lado con su propia “d”.',eq:R`\int\frac{dy}{h(y)}=\int g(t)\,dt`}]);
+
+  const EX=[
+   {k:'y′ = t·y',tex:R`y'=ty`,y0:[-3,3,1],t:[-2.5,2.5],y:[-10,10],f:(y0,t)=>y0*Math.exp(t*t/2),
+    steps:[
+     {say:'<b>Constantes.</b> \\(h(y)=y\\), que vale 0 en \\(y=0\\). Anotamos: \\(y=0\\) es solución.'},
+     {say:'<b>Separar.</b> Dividimos entre \\(y\\) y multiplicamos por \\(dt\\).',eq:R`\frac{dy}{y}=t\,dt`},
+     {say:'<b>Integrar</b> ambos lados (una sola constante).',eq:R`\ln|y|=\frac{t^2}{2}+c`},
+     {say:'<b>Despejar.</b> Aplicamos \\(e^{(\\cdot)}\\) y juntamos \\(\\pm e^c\\) en \\(C\\).',eq:R`y=C\,e^{t^2/2}`},
+     {say:'<b>Condición inicial</b> \\(y(0)=y_0\\): como \\(e^0=1\\), resulta \\(C=y_0\\).',eq:R`y(t)=y_0\,e^{t^2/2}`},
+     {say:'<b>Comprobar.</b> Por la regla de la cadena \\(y\'=y_0\\,t\\,e^{t^2/2}=t\\,y\\) ✓.'}]},
+   {k:'y′ = y²',tex:R`y'=y^2`,y0:[-2,2,1],t:[-2,3],y:[-8,8],blow:true,
+    f:(y0,t)=>y0/(1-y0*t),
+    steps:[
+     {say:'<b>Constantes.</b> \\(h(y)=y^2\\): \\(y=0\\) es solución.'},
+     {say:'<b>Separar.</b>',eq:R`\frac{dy}{y^2}=dt`},
+     {say:'<b>Integrar.</b> \\(\\int y^{-2}dy=-y^{-1}\\).',eq:R`-\frac1y=t+c`},
+     {say:'<b>Despejar.</b>',eq:R`y=-\frac{1}{t+c}`},
+     {say:'<b>Condición inicial</b> \\(y(0)=y_0\\): \\(c=-1/y_0\\).',eq:R`y(t)=\frac{y_0}{1-y_0\,t}`},
+     {say:'<b>Observa:</b> si \\(y_0>0\\), el denominador se anula en \\(t=1/y_0\\) y la solución <b>explota en tiempo finito</b>. Una ecuación tan simple como \\(y\'=y^2\\) no tiene soluciones definidas para todo \\(t\\). El gráfico lo muestra.'}]},
+   {k:'y′ = −0,5·y',tex:R`y'=-0{,}5\,y`,y0:[-5,5,3],t:[0,8],y:[-6,6],f:(y0,t)=>y0*Math.exp(-0.5*t),
+    steps:[
+     {say:'<b>Constantes.</b> \\(h(y)=-0{,}5y\\): \\(y=0\\) es solución (equilibrio).'},
+     {say:'<b>Separar.</b>',eq:R`\frac{dy}{y}=-0{,}5\,dt`},
+     {say:'<b>Integrar.</b>',eq:R`\ln|y|=-0{,}5\,t+c`},
+     {say:'<b>Despejar.</b>',eq:R`y=C\,e^{-0{,}5\,t}`},
+     {say:'<b>Condición inicial</b> \\(y(0)=y_0\\) → \\(C=y_0\\). Es la solución del decaimiento de la lección 2, ahora <i>deducida</i> en vez de adivinada.',eq:R`y(t)=y_0\,e^{-0{,}5\,t}`}]}];
+  let ei=0;
+  const v=viz($('#v-sol',root),'Resolver y graficar');
+  const top=row(v);
+  seg(top,EX.map((e,i)=>({v:i,l:e.k})),0,i=>{ei=+i;build();});
+  const eqh=htmlEl('div',{class:'eq'});v.appendChild(eqh);
+  const stH=htmlEl('div');v.appendChild(stH);
+  const plH=htmlEl('div');v.appendChild(plH);
+  const cr=row(v);
+  const Y0=ctl(cr,{label:'y₀',min:-3,max:3,step:0.1,value:1,dec:1,on:()=>draw()});
+  const ro=readout(v);let P;
+  function build(){
+    const e=EX[ei];eqh.innerHTML='\\['+e.tex+'\\]';typeset(eqh);
+    Stepper(stH,'Paso a paso',e.steps);
+    plH.innerHTML='';P=Plot(plH,{xmin:e.t[0],xmax:e.t[1],ymin:e.y[0],ymax:e.y[1],xl:'t',yl:'y'});
+    Y0.inp.min=e.y0[0];Y0.inp.max=e.y0[1];Y0.set(e.y0[2]);draw();
+  }
+  function draw(){
+    const e=EX[ei],y0=Y0.get();P.clear();
+    const pts=[];let prev=null;
+    for(let i=0;i<=400;i++){const t=e.t[0]+(e.t[1]-e.t[0])*i/400,y=e.f(y0,t);
+      if(e.blow){const den=1-y0*t;if(prev!==null&&prev*den<0)pts.push(null);prev=den;}
+      pts.push([t,y]);}
+    P.line(e.t[0],0,e.t[1],0,'cv m');
+    P.path(pts,'cv');P.pt(0,y0);
+    let info=[{l:'y₀',v:fmt(y0,1)}];
+    if(e.blow&&Math.abs(y0)>0.05){const tb=1/y0;if(tb>0){P.line(tb,e.y[0],tb,e.y[1],'cv r d');P.text(tb,e.y[1],'explota en t = '+fmt(tb,2),'lb r','start',6,14);info.push({l:'Explota en t',v:fmt(tb,2),c:'bad'});}}
+    ro(info);
+  }
+  build();
+},
+quiz:[
+ {q:R`De \(\ln|y|=\dfrac{t^2}{2}+c\) se obtiene…`,opts:[R`\(y=\dfrac{t^2}2+c\)`,R`\(y=C\,e^{t^2/2}\)`,R`\(y=e^{t^2/2}+C\)`,R`\(y=\ln\!\big(t^2/2\big)\)`],ans:1,why:R`Aplicando \(e^{(\cdot)}\) a ambos lados: \(|y|=e^c\,e^{t^2/2}\), y se renombra \(C=\pm e^c\). La constante queda <b>multiplicando</b>, no sumando.`},
+ {q:R`Para \(y'=y^2\) con \(y(0)=1\), la solución \(y=\dfrac1{1-t}\) deja de existir en…`,opts:['t = 0','t = 1','t = −1','Nunca'],ans:1,why:R`El denominador \(1-t\) se anula en \(t=1\): la solución explota en tiempo finito.`},
+ {q:R`Al separar \(y'=\dfrac{t}{y}\) obtenemos…`,opts:[R`\(y\,dy=t\,dt\)`,R`\(\dfrac{dy}{y}=t\,dt\)`,R`\(dy=\dfrac{dt}{ty}\)`,R`\(y\,dt=t\,dy\)`],ans:0,why:R`Multiplico por \(y\) y por \(dt\): \(y\,dy=t\,dt\). Integrando: \(\tfrac{y^2}{2}=\tfrac{t^2}{2}+C\).`},
+ {q:R`¿Por qué en el paso 1 del método anotamos las soluciones constantes?`,opts:['Por costumbre','Porque al dividir entre h(y) podrían perderse','Porque siempre son la respuesta','Para evitar integrar'],ans:1,why:R`Dividir entre \(h(y)\) supone \(h(y)\neq0\). Los ceros de \(h\) son soluciones constantes que esa división puede esconder.`}
+]});
+
+/* ============ LECCIÓN 7: LINEALES ============ */
+LESSONS.push({id:'lineales',n:7,t:'Ecuaciones lineales de primer orden',sub:'El factor integrante',min:20,
+goals:['Llevar una ecuación lineal a su forma estándar.','Entender de dónde sale el [[factor_integrante|factor integrante]] (regla del producto).','Resolver un PVI lineal y leer el [[transitorio]] de la solución.'],
+html:R`
+<p class="lead">Cuando el lado derecho es una <b>suma</b> y no se puede separar, entra el factor integrante: un truco con razón de ser.</p>
+<h2>7.1 La forma estándar</h2>
+<p>Una ecuación [[lineal]] de primer orden se escribe en <b>forma estándar</b>:</p>
+${EQ(R`y'+p(t)\,y=q(t)`)}
+<p>\(p\) y \(q\) son funciones de \(t\) (o constantes). Ejemplos: \(y'+y=t\) (\(p=1,\ q=t\)); \(y'+2y=4\) (\(p=2,\ q=4\)). Si no viene así, se reordena: {{m:forma_estandar|ver cómo llevar a forma estándar}}.</p>
+${NOTA('warn','Error clásico','<p>Leer \\(p\\) sin dividir primero. En \\(t\\,y\'+2y=t^2\\), \\(p\\) <b>no</b> es 2: hay que dividir entre \\(t\\) para obtener \\(y\'+\\tfrac2t y=t\\), con \\(p=2/t\\).</p>')}
+
+<h2>7.2 ¿Por qué no basta con separar?</h2>
+<p>Toma \(y'=t-y\). Es una suma: no puedes dejar \(y\) de un lado y \(t\) del otro. Necesitamos una idea nueva… y viene de la regla del producto.</p>
+
+<h2>7.3 La idea del factor integrante</h2>
+<p>Seguimos la lógica, paso a paso:</p>
+<div id="st-mu"></div>
+<p>{{m:porque_mu|Resumen: de dónde sale μ}}</p>
+
+<h2>7.4 El método</h2>
+<table class="t"><tr><th>#</th><th>Paso</th></tr>
+<tr><td>1</td><td><b>Forma estándar:</b> \(y'+p\,y=q\).</td></tr>
+<tr><td>2</td><td><b>Factor integrante:</b> \(\mu(t)=e^{\int p\,dt}\).</td></tr>
+<tr><td>3</td><td><b>Multiplica</b> toda la ecuación por \(\mu\).</td></tr>
+<tr><td>4</td><td><b>Reconoce</b> que la izquierda es \((\mu y)'\): \((\mu y)'=\mu q\).</td></tr>
+<tr><td>5</td><td><b>Integra:</b> \(\mu y=\int\mu q\,dt+C\).</td></tr>
+<tr><td>6</td><td><b>Divide</b> entre \(\mu\) para despejar \(y\).</td></tr>
+<tr><td>7</td><td><b>Condición inicial</b> → fija \(C\).</td></tr></table>
+
+<h2>7.5 Tres ejemplos resueltos</h2>
+<div id="v-ex"></div>
+
+<h2>7.6 Lo que dice la solución: un sistema que “persigue” a su entrada</h2>
+<p>Resuelve \(y'+a\,y=t\) con \(y(0)=y_0\). La solución es \(y=\dfrac{t}{a}-\dfrac1{a^2}+\Big(y_0+\dfrac1{a^2}\Big)e^{-at}\): una parte que sigue a la entrada y otra que muere. Mueve \(a\) y \(y_0\):</p>
+<div id="v-per"></div>
+${NOTA('key','Cómo leerla','<p><b>Transitorio</b> \\(Ce^{-at}\\): viene de la condición inicial y se apaga; su “vida” es \\(\\tau=1/a\\). <b>Parte permanente</b>: sigue a la entrada con un retraso \\(1/a\\). Con \\(a\\) grande el sistema reacciona rápido; con \\(a\\) pequeño es “perezoso”. Esta es la forma típica de todo sistema que sigue una señal.</p>')}
+${NOTA('ia','En IA y datos: la media móvil exponencial','<p>Suavizar una señal \\(x(t)\\) con constante de tiempo \\(\\tau\\) es resolver \\(y\'=\\dfrac{x-y}{\\tau}\\), o sea \\(y\'+\\dfrac1\\tau y=\\dfrac1\\tau x\\): <b>exactamente la forma de esta lección</b>. Con Euler da \\(y_{n+1}=(1-\\alpha)y_n+\\alpha x_n\\), \\(\\alpha=h/\\tau\\): la <b>EMA</b> de los dashboards y del momento del optimizador Adam. El retraso que ves arriba es el retraso al suavizar una curva de pérdida. Lo simulamos en la lección 12.</p>')}
+`,
+init(root){
+  Stepper($('#st-mu',root),'De la regla del producto al factor integrante',[
+   {say:'<b>Forma estándar.</b> Es nuestro punto de partida.',eq:R`y'+p(t)\,y=q(t)`},
+   {say:'<b>Multiplicamos</b> toda la ecuación por una función \\(\\mu(t)\\) que aún no conocemos.',eq:R`\mu\,y'+\mu\,p\,y=\mu\,q`},
+   {say:'<b>Recordamos la regla del producto:</b> \\((\\mu y)\'=\\mu y\'+\\mu\' y\\). El lado izquierdo de arriba se parece muchísimo… solo que tiene \\(\\mu p\\,y\\) donde la regla tiene \\(\\mu\'\\,y\\).',eq:R`(\mu y)'=\mu\,y'+\mu'\,y`},
+   {say:'<b>Deseo:</b> que ambos coincidan. Basta pedir \\(\\mu\'=p\\,\\mu\\). Es una ecuación para \\(\\mu\\)… y es <b>separable</b>.',eq:R`\mu'=p\,\mu\;\Longrightarrow\;\frac{d\mu}{\mu}=p\,dt\;\Longrightarrow\;\mu=e^{\int p\,dt}`},
+   {say:'Con ese \\(\\mu\\), el lado izquierdo es exactamente la derivada de un producto.',eq:R`(\mu\,y)'=\mu\,q`},
+   {say:'<b>Integramos</b> y despejamos. Listo: el problema se redujo a una integral.',eq:R`y=\frac{1}{\mu}\left(\int\mu\,q\,dt+C\right)`}]);
+
+  const EX=[
+   {k:'y′ + y = t, y(0)=1',tex:R`y'+y=t,\quad y(0)=1`,steps:[
+     {say:'<b>Forma estándar.</b> Ya lo está, con \\(p=1\\) y \\(q=t\\).'},
+     {say:'<b>Factor integrante.</b>',eq:R`\mu=e^{\int1\,dt}=e^{t}`},
+     {say:'<b>Multiplicar</b> toda la ecuación por \\(e^t\\).',eq:R`e^{t}y'+e^{t}y=t\,e^{t}`},
+     {say:'<b>Reconocer.</b> El lado izquierdo es la derivada de \\(e^{t}y\\).',eq:R`(e^{t}y)'=t\,e^{t}`},
+     {say:'<b>Integrar</b> (por partes: \\(\\int te^t dt=te^t-e^t\\)).',eq:R`e^{t}y=t\,e^{t}-e^{t}+C`},
+     {say:'<b>Despejar</b> dividiendo entre \\(e^t\\).',eq:R`y=t-1+C\,e^{-t}`},
+     {say:'<b>Condición inicial:</b> \\(1=0-1+C\\Rightarrow C=2\\). Comprobación: \\(y\'=1-2e^{-t}\\), y \\(y\'+y=t\\) ✓. Ejemplo: \\(y(2)=1+2e^{-2}\\approx1{,}271\\).',eq:R`y(t)=t-1+2e^{-t}`}]},
+   {k:'y′ + 2y = 4, y(0)=0',tex:R`y'+2y=4,\quad y(0)=0`,steps:[
+     {say:'<b>Forma estándar.</b> \\(p=2\\), \\(q=4\\) (¡constantes!).'},
+     {say:'<b>Factor integrante.</b>',eq:R`\mu=e^{2t}`},
+     {say:'<b>Multiplicar.</b>',eq:R`e^{2t}y'+2e^{2t}y=4e^{2t}`},
+     {say:'<b>Reconocer.</b>',eq:R`(e^{2t}y)'=4e^{2t}`},
+     {say:'<b>Integrar.</b>',eq:R`e^{2t}y=2e^{2t}+C`},
+     {say:'<b>Despejar.</b> Aquí la solución es una constante más un transitorio.',eq:R`y=2+C\,e^{-2t}`},
+     {say:'<b>Condición inicial:</b> \\(0=2+C\\Rightarrow C=-2\\). Cuando \\(t\\) crece, \\(y\\to2\\). Ejemplo: \\(y(1)=2-2e^{-2}\\approx1{,}729\\).',eq:R`y(t)=2-2e^{-2t}`}]},
+   {k:'t·y′ + 2y = t²  (no estándar)',tex:R`t\,y'+2y=t^2,\quad t>0`,steps:[
+     {say:'<b>Forma estándar.</b> Hay que <b>dividir entre \\(t\\)</b> (con \\(t>0\\)) para que \\(y\'\\) quede sola.',eq:R`y'+\frac{2}{t}\,y=t`},
+     {say:'<b>Factor integrante.</b> \\(p=2/t\\), \\(\\int p\\,dt=2\\ln t\\).',eq:R`\mu=e^{2\ln t}=t^2`},
+     {say:'<b>Multiplicar.</b> Y reconocer: el lado izquierdo es \\((t^2y)\'\\).',eq:R`(t^2y)'=t^3`},
+     {say:'<b>Integrar.</b>',eq:R`t^2y=\frac{t^4}{4}+C`},
+     {say:'<b>Despejar.</b> Comprobación: \\(t\\,y\'+2y=\\big(\\tfrac{t^2}{2}-\\tfrac{2C}{t^2}\\big)+\\big(\\tfrac{t^2}{2}+\\tfrac{2C}{t^2}\\big)=t^2\\) ✓.',eq:R`y=\frac{t^2}{4}+\frac{C}{t^2}`}]}];
+  const v=viz($('#v-ex',root),'Ejemplos paso a paso');
+  const top=row(v);let ei=0;
+  seg(top,EX.map((e,i)=>({v:i,l:e.k})),0,i=>{ei=+i;show();});
+  const eh=htmlEl('div',{class:'eq'});v.appendChild(eh);const sh=htmlEl('div');v.appendChild(sh);
+  function show(){eh.innerHTML='\\['+EX[ei].tex+'\\]';typeset(eh);Stepper(sh,'Paso a paso',EX[ei].steps);}
+  show();
+
+  /* persigue */
+  const pv=viz($('#v-per',root),'Simulador: un sistema que persigue su entrada');
+  const P=Plot(pv,{xmin:0,xmax:10,ymin:-4,ymax:20,xl:'t',yl:'y'});
+  const c=row(pv);let parts=false;
+  const A=ctl(c,{label:'a',min:0.5,max:4,step:0.05,value:1,dec:2,on:()=>draw()});
+  const Y0=ctl(c,{label:'y₀',min:-3,max:5,step:0.1,value:1,dec:1,on:()=>draw()});
+  const sg=row(pv);seg(sg,[{v:0,l:'Solución completa'},{v:1,l:'Mostrar partes'}],0,v=>{parts=+v===1;draw();});
+  const ro=readout(pv);
+  function draw(){
+    const a=A.get(),y0=Y0.get(),Cc=y0+1/(a*a);
+    const full=t=>t/a-1/(a*a)+Cc*Math.exp(-a*t);
+    P.clear();P.line(0,0,10,10,'cv m d');P.text(9.9,9.9,'entrada y = t','lb m','end',0,16);
+    if(parts){P.fn(t=>t/a-1/(a*a),'cv g d');P.fn(t=>Cc*Math.exp(-a*t),'cv b');P.text(5,5/a-1/(a*a),'parte permanente','lb g','start',6,-8);P.text(0.3,Cc,'transitorio','lb b','start',6,-6);}
+    P.fn(full,'cv');P.pt(0,y0);
+    ro([{l:'Constante de tiempo τ = 1/a',v:fmt(1/a,2)},{l:'Retraso de la parte permanente',v:fmt(1/a,2)},{l:'El transitorio cae al 1 % en',v:fmt(Math.log(100)/a,2)+' u. de tiempo'}]);
+  }
+  draw();
+},
+quiz:[
+ {q:R`La forma estándar de \(2y'+6y=4\) es…`,opts:[R`\(y'+3y=2\)`,R`\(y'+6y=4\)`,R`\(y'+3y=4\)`,R`\(y'+y=2\)`],ans:0,why:R`Divido toda la ecuación entre 2 para que \(y'\) tenga coeficiente 1: \(y'+3y=2\). Ahora sí \(p=3\).`},
+ {q:R`Para \(y'+3y=2\), el factor integrante es…`,opts:[R`\(e^{2t}\)`,R`\(e^{3t}\)`,R`\(3t\)`,R`\(e^{-3t}\)`],ans:1,why:R`\(\mu=e^{\int p\,dt}=e^{\int3\,dt}=e^{3t}\). Ojo: es la <b>exponencial</b> de la integral, no la integral.`},
+ {q:R`En \(y=2+Ce^{-2t}\), el término \(Ce^{-2t}\) se llama…`,opts:['Solución particular','Transitorio','Equilibrio','Factor integrante'],ans:1,why:R`Viene de la condición inicial y se apaga cuando \(t\) crece. Lo que queda (el 2) es la parte permanente.`},
+ {q:'¿Por qué multiplicamos la ecuación por μ?',opts:['Para eliminar la constante C','Para que el lado izquierdo sea la derivada de un producto y se pueda integrar directo','Para volverla separable','Porque lo dice la forma estándar'],ans:1,why:'Con el μ correcto, μy′ + μp·y es exactamente (μy)′. Integrar ambos lados deja y despejada.'}
+]});
+
+/* ============ LECCIÓN 8: MODELOS ============ */
+LESSONS.push({id:'modelos',n:8,t:'Modelos: enfriamiento, logístico y equilibrios',sub:'Usar las ecuaciones',min:15,
+goals:['Plantear modelos de enfriamiento y crecimiento.','Entender el modelo [[saturacion|logístico]] y su [[equilibrio|equilibrio]] [[estable]].','Leer la estabilidad con una “línea de fase”.'],
+html:R`
+<p class="lead">Ya tienes dos métodos. Veamos tres modelos clásicos y lo más importante de las ecuaciones [[autonoma|autónomas]]: sus <b>equilibrios</b>.</p>
+<h2>8.1 Enfriamiento de Newton (una lineal)</h2>
+<p>Ley: la temperatura \(T\) cambia con una rapidez proporcional a la diferencia con el ambiente \(T_a\):</p>
+${EQ(R`T'=-k\,(T-T_a)\quad\Longrightarrow\quad T(t)=T_a+(T_0-T_a)\,e^{-kt}`)}
+<p>Reordenando, \(T'+kT=kT_a\): es <b>lineal de primer orden</b> con \(p=k\), \(q=kT_a\). Con \(T_0=90\), \(T_a=20\), \(k=0{,}15\) min⁻¹, el café llega a 40 °C cuando \(e^{-kt}=\tfrac{20}{70}\), o sea \(t=\dfrac{\ln3{,}5}{0{,}15}\approx8{,}4\) minutos (puedes comprobarlo en el simulador de la Bienvenida).</p>
+
+<h2>8.2 Crecimiento exponencial vs logístico</h2>
+<p>Crecimiento exponencial: \(P'=rP\) → \(P=P_0e^{rt}\). Crece sin límite, lo cual no pasa en la vida real: faltan recursos. El modelo [[saturacion|logístico]] añade un freno:</p>
+${EQ(R`P'=rP\left(1-\frac{P}{K}\right)`)}
+<p>Cuando \(P\) es pequeño, \((1-P/K)\approx1\) y crece como exponencial. Cuando \(P\to K\), el factor tiende a 0 y el crecimiento se frena. {{m:logistica_d|Ver cómo se resuelve}}. Compara ambos y mueve los parámetros:</p>
+<div id="v-log"></div>
+<h2>8.3 Equilibrios y estabilidad</h2>
+<p>Un [[equilibrio]] es una solución constante: \(P'=0\). En el modelo logístico son \(P=0\) y \(P=K\). Mira la gráfica de la derecha: cuando \(P'>0\) (parábola arriba del eje) la población sube; cuando \(P'<0\) baja. Las flechas sobre el eje muestran el destino:</p>
+<ul><li>\(P=0\) es <b>inestable</b>: si te alejas un poquito, la población crece y no vuelve.</li><li>\(P=K\) es [[estable]]: desde cualquier valor positivo la población se acerca a \(K\).</li></ul>
+${NOTA('key','Receta de la línea de fase','<p>Para \\(y\'=f(y)\\): (1) halla los ceros de \\(f\\) (equilibrios). (2) Entre ellos, mira el signo de \\(f\\): + → flecha a la derecha; − → a la izquierda. (3) Un equilibrio con flechas que <b>llegan</b> es estable; con flechas que <b>salen</b>, inestable.</p>')}
+<h2>8.4 ¿Qué modelo uso?</h2>
+<table class="t"><tr><th>Situación</th><th>Ecuación</th><th>Tipo</th></tr>
+<tr><td>Decaimiento, interés compuesto</td><td>\(y'=ky\)</td><td>separable y lineal</td></tr>
+<tr><td>Enfriamiento / calentamiento</td><td>\(T'=-k(T-T_a)\)</td><td>lineal</td></tr>
+<tr><td>Población con recursos limitados, adopción de un producto</td><td>\(P'=rP(1-P/K)\)</td><td>separable, no lineal</td></tr>
+<tr><td>Epidemias</td><td>sistema SIR</td><td>sistema no lineal (lección 10)</td></tr></table>
+${NOTA('ia','En IA y datos','<p>La <b>sigmoide</b> (\\(K=1\\)) es la solución del modelo logístico y es la función de activación de la regresión logística: convierte cualquier número en una probabilidad entre 0 y 1. La curva en S también modela la adopción de un producto (pocos usuarios, luego explosión, luego saturación del mercado) y las curvas de aprendizaje: los modelos mejoran rápido al inicio y se saturan.</p>')}
+`,
+init(root){
+  const v=viz($('#v-log',root),'Simulador: población con recursos limitados');
+  const grid=htmlEl('div',{style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px'});v.appendChild(grid);
+  const g1=htmlEl('div'),g2=htmlEl('div');grid.append(g1,g2);
+  const c=row(v);let mode='ambos';
+  const R_=ctl(c,{label:'r',min:0.1,max:1.2,step:0.05,value:0.5,dec:2,on:()=>draw()});
+  const K=ctl(c,{label:'K',min:20,max:100,step:5,value:100,dec:0,on:()=>draw()});
+  const P0=ctl(c,{label:'P₀',min:1,max:120,step:1,value:5,dec:0,on:()=>draw()});
+  const sg=row(v);seg(sg,[{v:'ambos',l:'Ambos'},{v:'log',l:'Solo logístico'},{v:'exp',l:'Solo exponencial'}],'ambos',m=>{mode=m;draw();});
+  const ro=readout(v);
+  function draw(){
+    const r=R_.get(),k=K.get(),p0=P0.get(),A=(k-p0)/p0;
+    const fl=t=>k/(1+A*Math.exp(-r*t)),fe=t=>p0*Math.exp(r*t);
+    const ymax=Math.max(1.25*k,1.15*p0),xmaxP=ymax;
+    g1.innerHTML='';g2.innerHTML='';
+    const T=Plot(g1,{xmin:0,xmax:20,ymin:0,ymax:ymax,xl:'t',yl:'P(t)',w:520,h:360});
+    T.line(0,k,20,k,'cv g d');T.text(0.3,k,'K = '+k,'lb g','start',4,-6);
+    if(mode!=='log')T.fn(fe,'cv b'+(mode==='ambos'?' d':''));
+    if(mode!=='exp')T.fn(fl,'cv');
+    T.pt(0,p0);
+    const f=P=>r*P*(1-P/k),fmax=r*k/4,fmin=Math.min(f(xmaxP),-fmax*0.3);
+    const Q=Plot(g2,{xmin:0,xmax:xmaxP,ymin:fmin*1.1,ymax:fmax*1.35,xl:'P',yl:'P′',w:520,h:360});
+    Q.fn(f,'cv k');Q.line(0,0,xmaxP,0,'cv m');
+    for(let x=xmaxP*0.04;x<xmaxP;x+=xmaxP/14){const m=f(x);if(Math.abs(m)>1e-9&&Math.abs(x-k)>xmaxP*0.03&&x>xmaxP*0.03)Q.text(x,0,m>0?'►':'◄','lb '+(m>0?'g':'r'),'middle',0,16);}
+    Q.pt(0,0,'pt r');Q.pt(k,0,'pt g');
+    Q.text(0,0,'inestable','lb r','start',6,-10);Q.text(k,0,'estable','lb g','end',-8,-10);
+    Q.text(k/2,fmax,'máx. crecimiento','lb m','middle',0,-8);
+    const info=[{l:'Equilibrios',v:'P = 0 (inestable), P = '+k+' (estable)'},{l:'Crecimiento máx.',v:fmt(fmax,1)+' por unidad de t (en P = K/2)'}];
+    if(p0<k/2)info.push({l:'Punto de mayor crecimiento',v:'t ≈ '+fmt(Math.log((k-p0)/p0)/r,1)});
+    if(p0<0.9*k)info.push({l:'Llega al 90 % de K en',v:fmt(Math.log(9*A)/r,1)});
+    if(p0>k)info.push({l:'P₀ > K',v:'la población decrece hacia K',c:'ok'});
+    ro(info);
+  }
+  draw();
+},
+quiz:[
+ {q:R`En el modelo logístico, cuando \(P\) es muy pequeño comparado con \(K\), la población crece aproximadamente…`,opts:['de forma lineal','de forma exponencial','no crece','decrece'],ans:1,why:R`Si \(P\ll K\), \(1-P/K\approx1\) y \(P'\approx rP\): exponencial. El freno solo se nota al acercarse a \(K\).`},
+ {q:R`Para \(P'=rP(1-P/K)\) con \(P_0>K\), la población…`,opts:['crece sin límite','baja hasta K','baja hasta 0','se queda en P₀'],ans:1,why:R`Si \(P>K\), \(1-P/K<0\) y \(P'<0\): decrece y se acerca a \(K\) (equilibrio estable).`},
+ {q:R`En \(y'=y(2-y)\), el equilibrio \(y=2\) es…`,opts:['inestable','estable','no es equilibrio','una solución exponencial'],ans:1,why:R`Para \(0<y<2\), \(y'>0\) (flecha a la derecha, hacia 2); para \(y>2\), \(y'<0\) (flecha a la izquierda, hacia 2). Las flechas llegan: estable.`},
+ {q:R`El enfriamiento de Newton \(T'=-k(T-T_a)\) es una ecuación…`,opts:['lineal de primer orden','no lineal','de segundo orden','una EDP'],ans:0,why:R`Se reescribe \(T'+kT=kT_a\): forma estándar con \(p=k\), \(q=kT_a\).`}
+]});
+
+/* ============ LECCIÓN 9: NUMÉRICOS ============ */
+const STEP={euler:Num.eulerstep,heun:Num.heunstep,rk4:Num.rk4step};
+const EQ9=[
+ {k:'y′ = t − y',f:(t,y)=>t-y,y0:1,T:3,yr:[0,2.4],ex:t=>t-1+2*Math.exp(-t),tex:R`y'=t-y,\ y(0)=1`},
+ {k:'y′ = y(1 − y)',f:(t,y)=>y*(1-y),y0:0.1,T:8,yr:[0,1.2],ex:t=>1/(1+9*Math.exp(-t)),tex:R`y'=y(1-y),\ y(0)=0{,}1`},
+ {k:'y′ = −2y',f:(t,y)=>-2*y,y0:1,T:3,yr:[-0.2,1.1],ex:t=>Math.exp(-2*t),tex:R`y'=-2y,\ y(0)=1`}];
+LESSONS.push({id:'numericos',n:9,t:'Cuando no se puede resolver: métodos numéricos',sub:'Euler, Heun, RK4 y estabilidad',min:20,
+goals:['Aplicar el [[euler|método de Euler]] paso a paso.','Comparar Euler, Heun y RK4 y entender su [[orden_num|orden]].','Explicar por qué un paso demasiado grande hace “explotar” a un método ([[estabilidad]]).'],
+html:R`
+<p class="lead">La mayoría de las ecuaciones no tienen fórmula. Pero el campo de direcciones te da una idea: <b>avanza un pasito siguiendo la flecha</b>. Eso es resolver numéricamente.</p>
+<h2>9.1 El método de Euler</h2>
+<p>En \((t_n,y_n)\) la ecuación te dice la pendiente \(f(t_n,y_n)\). Avanzas un [[paso]] \(h\) en línea recta con esa pendiente:</p>
+${EQ(R`y_{n+1}=y_n+h\,f(t_n,y_n),\qquad t_{n+1}=t_n+h`)}
+<p>{{m:euler_f|Ver la idea y el error}}. Pruébalo: da pasos uno por uno y compara con la solución exacta (que aquí sí conocemos, para poder medir el error).</p>
+<div id="v-eul"></div>
+<h2>9.2 Tres métodos, tres precisiones</h2>
+<p>Euler usa una sola pendiente por paso. Se puede hacer mejor con casi el mismo esfuerzo:</p>
+<table class="t"><tr><th>Método</th><th>Idea</th><th>Evaluaciones de f por paso</th><th>Orden</th></tr>
+<tr><td><b>Euler</b></td><td>La pendiente al inicio del paso.</td><td>1</td><td>1</td></tr>
+<tr><td><b>Heun</b></td><td>Promedia la pendiente al inicio y al final. {{m:heun_f|fórmula}}</td><td>2</td><td>2</td></tr>
+<tr><td><b>RK4</b></td><td>Promedia cuatro pendientes bien elegidas. {{m:rk4_f|fórmula}}</td><td>4</td><td>4</td></tr></table>
+<p>El [[orden_num|orden]] \(p\) dice cómo baja el error al achicar \(h\): error \(\sim h^p\). Si divides \(h\) entre 2, el error se divide entre \(2^p\): 2, 4 o 16. Compruébalo en la tabla del simulador (columna “razón”).</p>
+<div id="v-cmp"></div>
+<h2>9.3 ¿Por qué explota? Estabilidad</h2>
+<p>Hay una trampa: un paso demasiado grande no solo es impreciso, puede <b>desbordar</b> aunque la solución real sea suave. Prueba con \(y'=-10y\) (la solución \(e^{-10t}\) muere rápido):</p>
+<div id="v-est"></div>
+${NOTA('key','La cuenta','<p>Euler en \\(y\'=-\\lambda y\\) da \\(y_{n+1}=(1-h\\lambda)\\,y_n\\). Cada paso multiplica por el factor \\(R=1-h\\lambda\\). Converge si \\(|R|<1\\), es decir \\(h<2/\\lambda\\). Con \\(\\lambda=10\\): \\(h<0{,}2\\). En \\(h=0{,}2\\), \\(R=-1\\) (oscila sin morir); en \\(h>0{,}2\\), \\(|R|>1\\) (¡explota!).</p>')}
+${NOTA('ia','En IA: el mismo límite aparece en el entrenamiento','<p>En el descenso de gradiente con \\(L=\\tfrac12\\lambda\\theta^2\\) pasa exactamente lo mismo: converge solo si \\(\\eta<2/\\lambda\\). Es por eso que una tasa de aprendizaje demasiado grande hace que la pérdida se dispare. Y es la razón de que las Neural ODEs usen resolvedores <b>adaptativos</b> (RK45): ajustan \\(h\\) solos para mantener el error y la estabilidad bajo control.</p>')}
+`,
+init(root){
+  /* Euler paso a paso */
+  const v=viz($('#v-eul',root),'Simulador: Euler paso a paso');
+  const top=row(v);top.innerHTML='<span>Ecuación:</span>';
+  let ei=0,k=1;
+  const sel=htmlEl('select',null,EQ9.map((e,i)=>`<option value="${i}">${e.k}</option>`).join(''));top.appendChild(sel);
+  const pl=htmlEl('div');v.appendChild(pl);
+  const c=row(v);
+  const H=ctl(c,{label:'h',min:0.05,max:1.5,step:0.05,value:0.5,dec:2,on:()=>{k=1;draw();}});
+  const bt=row(v);
+  const b1=htmlEl('button',{type:'button',class:'btn sm'},'Dar un paso');const b2=htmlEl('button',{type:'button',class:'btn sm sec'},'Todos los pasos');const b3=htmlEl('button',{type:'button',class:'btn sm sec'},'Reiniciar');
+  bt.append(b1,b2,b3);
+  const ro=readout(v);let P;
+  function build(){const e=EQ9[ei];pl.innerHTML='';P=Plot(pl,{xmin:0,xmax:e.T,ymin:e.yr[0],ymax:e.yr[1],xl:'t',yl:'y'});k=1;draw();}
+  function draw(){
+    const e=EQ9[ei],h=H.get(),N=Math.ceil(e.T/h-1e-9),hh=e.T/N,pts=Num.run(Num.eulerstep,e.f,0,e.y0,e.T,N);
+    k=clamp(k,0,N);P.clear();
+    P.fn(e.ex,'cv b',0,e.T,300);
+    P.path(pts.slice(0,k+1),'cv');
+    pts.slice(0,k+1).forEach(p=>P.pt(p[0],p[1],'pt',4.5));
+    const last=pts[k],sl=e.f(last[0],last[1]);
+    if(k<N){const L=hh;P.line(last[0],last[1],last[0]+L,last[1]+sl*L,'cv r d');P.text(last[0],last[1],'pendiente '+fmt(sl,2),'lb r','start',8,-10);}
+    ro([{l:'Paso',v:k+' de '+N},{l:'h',v:fmt(hh,3)},{l:'t',v:fmt(last[0],2)},{l:'y Euler',v:fmt(last[1],4)},{l:'y exacta',v:fmt(e.ex(last[0]),4),c:'ok'},{l:'error',v:fmt(Math.abs(last[1]-e.ex(last[0])),4),c:'bad'}]);
+    b1.disabled=k>=N;
+  }
+  sel.onchange=()=>{ei=+sel.value;build();};
+  b1.onclick=()=>{k++;draw();};b2.onclick=()=>{k=1e9;draw();};b3.onclick=()=>{k=1;draw();};
+  build();
+  v.appendChild(htmlEl('p',{class:'hint'},'Azul: solución exacta. Naranja: Euler. Rojo punteado: la tangente que se usará en el próximo paso.'));
+
+  /* comparación */
+  const cv=viz($('#v-cmp',root),'Simulador: Euler vs Heun vs RK4');
+  const t2=row(cv);t2.innerHTML='<span>Ecuación:</span>';let ci=0;
+  const sel2=htmlEl('select',null,EQ9.map((e,i)=>`<option value="${i}">${e.k}</option>`).join(''));t2.appendChild(sel2);
+  const pl2=htmlEl('div');cv.appendChild(pl2);
+  const c2=row(cv);
+  const H2=ctl(c2,{label:'h',min:0.1,max:1,step:0.05,value:0.5,dec:2,on:()=>draw2()});
+  const tbl=htmlEl('div');cv.appendChild(tbl);
+  let Q;
+  function build2(){const e=EQ9[ci];pl2.innerHTML='';Q=Plot(pl2,{xmin:0,xmax:e.T,ymin:e.yr[0],ymax:e.yr[1],xl:'t',yl:'y'});draw2();}
+  function errAt(m,e,h){const N=Math.max(1,Math.round(e.T/h));const pts=Num.run(STEP[m],e.f,0,e.y0,e.T,N);return Math.abs(pts[N][1]-e.ex(e.T));}
+  function draw2(){
+    const e=EQ9[ci],h=H2.get();Q.clear();
+    Q.fn(e.ex,'cv k',0,e.T,300);
+    const cl={euler:'cv r',heun:'cv b',rk4:'cv'};
+    ['euler','heun','rk4'].forEach(m=>{const N=Math.max(1,Math.round(e.T/h));Q.path(Num.run(STEP[m],e.f,0,e.y0,e.T,N),cl[m]);});
+    Q.text(e.T*0.03,e.yr[1]-(e.yr[1]-e.yr[0])*0.07,'negro: exacta · rojo: Euler · azul: Heun · naranja: RK4','lb m');
+    const nm={euler:'Euler',heun:'Heun',rk4:'RK4'};
+    let rows=['euler','heun','rk4'].map(m=>{const a=errAt(m,e,h),b=errAt(m,e,h/2);return `<tr><td><b>${nm[m]}</b></td><td>${a.toExponential(2).replace('.',',')}</td><td>${b.toExponential(2).replace('.',',')}</td><td>${b>1e-15?fmt(a/b,1):'—'}</td></tr>`;}).join('');
+    tbl.innerHTML=`<table class="t"><tr><th>Método</th><th>Error en t = ${e.T} con h = ${fmt(h,2)}</th><th>Error con h/2</th><th>Razón</th></tr>${rows}</table><p class="hint">La razón es ≈ 2 para Euler (orden 1), ≈ 4 para Heun (orden 2) y ≈ 16 para RK4 (orden 4), cuando h es suficientemente pequeño.</p>`;
+  }
+  sel2.onchange=()=>{ci=+sel2.value;build2();};
+  build2();
+
+  /* estabilidad */
+  const sv=viz($('#v-est',root),'Simulador: ¿dónde explota el método?');
+  const pe=htmlEl('div');sv.appendChild(pe);
+  const s1=row(sv);let meth='euler';
+  seg(s1,[{v:'euler',l:'Euler'},{v:'heun',l:'Heun'},{v:'rk4',l:'RK4'}],'euler',m=>{meth=m;draw3();});
+  const s2=row(sv);
+  const H3=ctl(s2,{label:'h',min:0.02,max:0.4,step:0.01,value:0.15,dec:2,on:()=>draw3()});
+  const E=Plot(pe,{xmin:0,xmax:2,ymin:-1.5,ymax:1.5,xl:'t',yl:'y'});
+  const ro3=readout(sv);
+  function draw3(){
+    const h=H3.get(),N=Math.round(2/h),z=-10*h;
+    const pts=Num.run(STEP[meth],(t,y)=>-10*y,0,1,N*h,N);
+    const Rf={euler:1+z,heun:1+z+z*z/2,rk4:1+z+z*z/2+z*z*z/6+z*z*z*z/24}[meth];
+    E.clear();E.fn(t=>Math.exp(-10*t),'cv k',0,2,300);
+    E.path(pts,'cv'+(Math.abs(Rf)>1?' r':''));pts.forEach(p=>E.pt(p[0],p[1],Math.abs(Rf)>1?'pt r':'pt',3.5));
+    const st=Math.abs(Rf)<1;
+    ro3([{l:'Factor por paso R',v:fmt(Rf,3)},{l:'|R|',v:fmt(Math.abs(Rf),3),c:st?'ok':'bad'},{l:'Resultado',v:st?'converge (estable)':Math.abs(Math.abs(Rf)-1)<0.01?'oscila sin morir':'¡explota!',c:st?'ok':'bad'},{l:'Límite de h',v:{euler:'0,2',heun:'0,2',rk4:'≈ 0,278'}[meth]}]);
+  }
+  draw3();
+},
+quiz:[
+ {q:R`Con \(y'=t-y\), \(y(0)=1\) y \(h=0{,}5\), un paso de Euler da \(y(0{,}5)\approx\)…`,opts:['0,5','1','0,75','1,5'],ans:0,why:R`Pendiente en \((0,1)\): \(t-y=-1\). \(y_1=1+0{,}5\cdot(-1)=0{,}5\).`},
+ {q:'Si divides el paso h a la mitad, el error de RK4 (orden 4) se divide aproximadamente entre…',opts:['2','4','8','16'],ans:3,why:'Con orden p, el error baja 2^p veces. Para p = 4: 16.'},
+ {q:R`Euler en \(y'=-10y\) con \(h=0{,}3\)…`,opts:['converge','explota','es exacto','oscila sin crecer'],ans:1,why:R`\(R=1-10(0{,}3)=-2\): \(|R|>1\), cada paso duplica la amplitud alternando de signo. Hace falta \(h<0{,}2\).`},
+ {q:'¿Cuál es la ventaja de Heun/RK4 sobre Euler?',opts:['Son siempre estables','Mismo h, mucho menos error','No usan la ecuación','No necesitan paso'],ans:1,why:'Usan más evaluaciones de f por paso, pero el error baja mucho más rápido al achicar h. (Estables no siempre: tienen su propio límite de h.)'}
+]});
+
+/* ============ LECCIÓN 10: SISTEMAS Y SIR ============ */
+LESSONS.push({id:'sistemas',n:10,t:'Sistemas de ecuaciones: epidemias (SIR)',sub:'Varias EDO acopladas',min:18,
+goals:['Entender un [[sistema]] de EDO acopladas.','Construir el modelo SIR paso a paso.','Leer \\(R_0\\), el pico y la inmunidad de rebaño.'],
+html:R`
+<p class="lead">Hasta ahora había <b>una</b> cantidad. En el mundo real varias se influyen entre sí. Eso es un [[sistema]] de ecuaciones diferenciales.</p>
+<h2>10.1 Construyamos el modelo SIR</h2>
+<p>Una población de \(N\) personas se divide en tres grupos: <b>S</b>usceptibles, <b>I</b>nfectados y <b>R</b>ecuperados. Cada grupo cambia por flujos entre ellos. Construye las ecuaciones paso a paso:</p>
+<div id="st-sir"></div>
+<p>{{m:sir_t|Ver qué significa cada término}}</p>
+<h2>10.2 Simula una epidemia</h2>
+<p>Estas ecuaciones no tienen fórmula cerrada simple, así que usamos RK4 (lección 9). Mueve los parámetros o prueba un escenario:</p>
+<div id="v-sir"></div>
+${NOTA('key','Lo importante: R₀','<p>El [[r0|número básico de reproducción]] \\(R_0=\\beta/\\gamma\\) decide todo. Si \\(R_0\\cdot S/N>1\\), cada infectado contagia a más de uno y la infección crece (hay pico). Si es \\(<1\\), se apaga sola. La <b>inmunidad de rebaño</b> se alcanza cuando la fracción inmune supera \\(1-1/R_0\\).</p>')}
+${NOTA('warn','Cuidado: un modelo es una simplificación','<p>SIR supone población mezclada homogéneamente, sin nacimientos ni muertes y sin pérdida de inmunidad. Los modelos reales añaden más compartimentos (SEIR, etc.), pero la idea es la misma: un sistema de EDO.</p>')}
+${NOTA('ia','En IA y datos','<p>Los sistemas de EDO son el lenguaje de la <b>modelación dinámica</b>: epidemiología, finanzas, ingeniería, ecología. En ciencia de datos se <b>ajustan</b> los parámetros (\\(\\beta,\\gamma\\)) a datos reales minimizando el error entre la simulación y lo observado. Y las <b>Neural ODEs</b> son un sistema de EDO donde \\(f\\) es una red neuronal: el estado \\(h(t)\\) es un vector y su evolución es un sistema, como aquí.</p>')}
+`,
+init(root){
+  Stepper($('#st-sir',root),'De la historia a las ecuaciones',[
+   {say:'<b>Tres grupos</b> que suman \\(N\\) (la población total, que no cambia).',eq:R`S+I+R=N`},
+   {say:'<b>Contagios.</b> Cada encuentro susceptible–infectado puede contagiar. La tasa de nuevos contagios es proporcional a \\(S\\) y a la fracción de infectados \\(I/N\\), con constante \\(\\beta\\).',eq:R`\text{nuevos contagios}=\beta\,\frac{S\,I}{N}`},
+   {say:'<b>Susceptibles.</b> Los contagiados <i>salen</i> de \\(S\\).',eq:R`S'=-\beta\,\frac{S\,I}{N}`},
+   {say:'<b>Infectados.</b> Reciben los contagiados y pierden a los que se recuperan, a tasa \\(\\gamma\\).',eq:R`I'=\beta\,\frac{S\,I}{N}-\gamma\,I`},
+   {say:'<b>Recuperados.</b> Reciben a los que dejan de estar infectados.',eq:R`R'=\gamma\,I`},
+   {say:'<b>Comprobación:</b> suma las tres ecuaciones y todos los términos se cancelan. \\((S+I+R)\'=0\\): la población se conserva. Es una buena prueba de que el modelo está bien planteado.',eq:R`S'=-\beta\frac{SI}{N},\quad I'=\beta\frac{SI}{N}-\gamma I,\quad R'=\gamma I`}]);
+
+  const N=1000;
+  const v=viz($('#v-sir',root),'Simulador: epidemia SIR (N = 1000)');
+  const sc=row(v);
+  const view={m:'t'};
+  const pl=htmlEl('div');
+  const c1=row(v),c2=row(v);
+  const B=ctl(c1,{label:'β',min:0.05,max:0.8,step:0.01,value:0.3,dec:2,on:()=>draw()});
+  const Gm=ctl(c1,{label:'γ',min:0.02,max:0.4,step:0.01,value:0.1,dec:2,on:()=>draw()});
+  const I0=ctl(c2,{label:'I₀',min:1,max:50,step:1,value:1,dec:0,on:()=>draw()});
+  const Vc=ctl(c2,{label:'Inmunes al inicio',min:0,max:95,step:1,value:0,dec:0,unit:' %',on:()=>draw()});
+  seg(sc,[{v:'s0',l:'Sin medidas'},{v:'s1',l:'Distanciamiento (β = 0,15)'},{v:'s2',l:'Vacunar al 70 %'}],'',s=>{if(s==='s0'){B.set(0.3);Vc.set(0);}if(s==='s1'){B.set(0.15);Vc.set(0);}if(s==='s2'){B.set(0.3);Vc.set(70);}draw();});
+  seg(sc,[{v:'t',l:'Curvas en el tiempo'},{v:'f',l:'Plano de fases S–I'}],'t',m=>{view.m=m;build();draw();});
+  v.insertBefore(pl,c1);
+  const ro=readout(v);let P;
+  function build(){pl.innerHTML='';P=view.m==='t'?Plot(pl,{xmin:0,xmax:160,ymin:0,ymax:N,xl:'días',yl:'personas'}):Plot(pl,{xmin:0,xmax:N,ymin:0,ymax:N*0.5,xl:'S (susceptibles)',yl:'I (infectados)'});}
+  function sim(){
+    const b=B.get(),g=Gm.get(),i0=I0.get(),vi=Vc.get()/100*N,h=0.1;
+    let S=Math.max(0,N-i0-vi),I=i0,Rr=vi,t=0;const f=(S,I,R)=>[-b*S*I/N,b*S*I/N-g*I,g*I];
+    const out=[[0,S,I,Rr]];let pk=[0,I];
+    for(let i=0;i<1600;i++){
+      const k1=f(S,I,Rr),k2=f(S+h/2*k1[0],I+h/2*k1[1],Rr+h/2*k1[2]),k3=f(S+h/2*k2[0],I+h/2*k2[1],Rr+h/2*k2[2]),k4=f(S+h*k3[0],I+h*k3[1],Rr+h*k3[2]);
+      S+=h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);I+=h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);Rr+=h/6*(k1[2]+2*k2[2]+2*k3[2]+k4[2]);t+=h;
+      if(i%5===4)out.push([t,S,I,Rr]);if(I>pk[1])pk=[t,I];
+    }
+    return {out,pk,end:[S,I,Rr],b,g,vi,i0};
+  }
+  function draw(){
+    const s=sim();P.clear();
+    if(view.m==='t'){
+      P.path(s.out.map(p=>[p[0],p[1]]),'cv b');P.path(s.out.map(p=>[p[0],p[2]]),'cv');P.path(s.out.map(p=>[p[0],p[3]]),'cv g');
+      P.text(2,N*0.93,'Susceptibles','lb b','start',4,0);P.text(2,N*0.86,'Infectados','lb o','start',4,0);P.text(2,N*0.79,'Recuperados','lb g','start',4,0);
+      P.pt(s.pk[0],s.pk[1],'pt k',5);
+    }else{
+      P.path(s.out.map(p=>[p[1],p[2]]),'cv');P.line(N/(s.b/s.g),0,N/(s.b/s.g),N*0.5,'cv m dot');P.text(N/(s.b/s.g),N*0.48,'S = N/R₀','lb m','start',5,0);
+    }
+    const R0=s.b/s.g,Reff=R0*(N-s.i0-s.vi)/N,fin=s.end[2]/N*100;
+    ro([{l:'R₀ = β/γ',v:fmt(R0,2),c:R0>1?'bad':'ok'},{l:'R efectivo inicial',v:fmt(Reff,2),c:Reff>1?'bad':'ok'},{l:'Pico',v:Reff>1?'día '+fmt(s.pk[0],1)+' · '+fmt(s.pk[1],0)+' infectados':'no hay epidemia',c:Reff>1?'bad':'ok'},{l:'Inmunidad de rebaño',v:R0>1?fmt((1-1/R0)*100,0)+' %':'—'},{l:'Recuperados al final',v:fmt(fin,0)+' % de N'}]);
+  }
+  build();draw();
+},
+quiz:[
+ {q:R`En SIR, ¿qué representa \(\gamma\)?`,opts:['La tasa de contagio','La tasa de recuperación (1/γ = duración media de la infección)','La población total','La fracción de inmunes'],ans:1,why:R`\(-\gamma I\) en \(I'\) dice que una fracción \(\gamma\) de infectados se recupera por unidad de tiempo; el tiempo medio infectado es \(1/\gamma\).`},
+ {q:R`Con \(\beta=0{,}3\) y \(\gamma=0{,}1\), \(R_0=\)…`,opts:['0,33','3','0,03','30'],ans:1,why:R`\(R_0=\beta/\gamma=0{,}3/0{,}1=3\). Cada infectado contagia en promedio a 3 personas al inicio.`},
+ {q:R`¿Por qué la suma \(S'+I'+R'\) es cero?`,opts:['Porque nadie se contagia','Porque los términos se cancelan: lo que sale de un grupo entra a otro','Porque γ = β','Es un error del modelo'],ans:1,why:R`\(-\beta SI/N\) y \(+\beta SI/N\) se cancelan; \(-\gamma I\) y \(+\gamma I\) también. La población total se conserva.`},
+ {q:R`Si \(R_0=4\), la inmunidad de rebaño requiere que esté inmune al menos…`,opts:['25 %','50 %','75 %','100 %'],ans:2,why:R`\(1-1/R_0=1-1/4=0{,}75\): el 75 %.`}
+]});
+
+/* ============ LECCIÓN 11: SEGUNDO ORDEN ============ */
+LESSONS.push({id:'segundo',n:11,t:'Segundo orden: oscilaciones',sub:'Masa–resorte y ecuación característica',min:20,
+goals:['Plantear \\(y\'\'+b\\,y\'+k\\,y=0\\) desde la física.','Resolverla con la [[caracteristica|ecuación característica]].','Reconocer los tres comportamientos: sobreamortiguado, crítico y oscilatorio.'],
+html:R`
+<p class="lead">Si la ecuación contiene \(y''\) (aceleración), es de <b>segundo orden</b>. Aparece en todo lo que vibra: resortes, circuitos, péndulos… y en optimizadores con “momento”.</p>
+<h2>11.1 Del resorte a la ecuación</h2>
+<p>Una masa unida a un resorte. Fuerzas: el resorte tira hacia el centro (\(-k\,y\)) y la fricción frena (\(-b\,y'\)). Newton dice masa·aceleración = fuerzas; con masa 1:</p>
+${EQ(R`y''+b\,y'+k\,y=0`)}
+<p>Como es de segundo orden, la solución general tiene <b>dos constantes</b>. Necesitas dos condiciones iniciales: la posición \(y(0)\) y la velocidad \(y'(0)\).</p>
+<h2>11.2 Resolverla: probar una exponencial</h2>
+<div id="st-car"></div>
+<p>{{m:caract|Ver por qué se prueba e^{rt} y los tres casos}}</p>
+<table class="t"><tr><th>Discriminante \(b^2-4k\)</th><th>Raíces</th><th>Comportamiento</th><th>Solución</th></tr>
+<tr><td>\(>0\)</td><td>dos reales, \(r_1\ne r_2\)</td><td><b>Sobreamortiguado</b>: vuelve sin oscilar, lento</td><td>\(c_1e^{r_1t}+c_2e^{r_2t}\)</td></tr>
+<tr><td>\(=0\)</td><td>una real doble</td><td><b>Crítico</b>: vuelve lo más rápido sin oscilar</td><td>\((c_1+c_2t)e^{rt}\)</td></tr>
+<tr><td>\(<0\)</td><td>complejas \(\alpha\pm i\beta\)</td><td><b>Subamortiguado</b>: oscila y se apaga</td><td>\(e^{\alpha t}(c_1\cos\beta t+c_2\sin\beta t)\)</td></tr></table>
+<h2>11.3 Mira cómo vibra</h2>
+<p>Mueve el [[amortiguamiento]] \(b\) y la rigidez \(k\). A la derecha ves dónde caen las raíces en el plano complejo; abajo, la masa moviéndose de verdad.</p>
+<div id="v-osc"></div>
+${NOTA('key','Leer las raíces','<p>La <b>parte real</b> \\(\\alpha\\) manda sobre el <b>decaimiento</b> (más negativa = se apaga más rápido). La <b>parte imaginaria</b> \\(\\beta\\) manda sobre la <b>frecuencia</b> (período \\(2\\pi/\\beta\\)). Raíces con parte real positiva significarían que la oscilación <i>crece</i>: inestable.</p>')}
+<h2>11.4 Un truco que usan los ordenadores</h2>
+<p>Cualquier EDO de orden \(n\) se convierte en un <b>sistema de \(n\) EDO de primer orden</b>. Llamando \(v=y'\):</p>
+${EQ(R`\begin{cases}y'=v\\ v'=-k\,y-b\,v\end{cases}`)}
+<p>Ahora es un sistema como el SIR, y se resuelve con RK4. El estado es el par (posición, velocidad).</p>
+${NOTA('ia','En IA: el optimizador con “momento” es un resorte con fricción','<p>El descenso de gradiente con <b>momento</b> (heavy ball) equivale a la EDO \\(\\theta\'\'+\\gamma\\,\\theta\'+\\nabla L(\\theta)=0\\): una bolita con fricción rodando por el paisaje de la pérdida. Con \\(\\gamma\\) muy pequeña oscila alrededor del mínimo (subamortiguado); con \\(\\gamma\\) muy grande avanza lento (sobreamortiguado); cerca del amortiguamiento crítico llega más rápido. Es exactamente el simulador de arriba. Además, las Neural ODEs de segundo orden usan el par (posición, velocidad) como estado.</p>')}
+`,
+init(root){
+  Stepper($('#st-car',root),'Resolver y″ + b·y′ + k·y = 0',[
+   {say:'<b>Idea:</b> probar una exponencial \\(y=e^{rt}\\), porque al derivarla se parece a sí misma.',eq:R`y=e^{rt},\quad y'=r\,e^{rt},\quad y''=r^2e^{rt}`},
+   {say:'<b>Sustituir</b> en la ecuación.',eq:R`r^2e^{rt}+b\,r\,e^{rt}+k\,e^{rt}=0`},
+   {say:'<b>Factorizar</b> \\(e^{rt}\\) (que nunca es 0).',eq:R`e^{rt}\,(r^2+b\,r+k)=0`},
+   {say:'<b>Ecuación característica:</b> la EDO se volvió un polinomio. Sus raíces son las \\(r\\) que sirven.',eq:R`r^2+b\,r+k=0\;\Longrightarrow\;r=\frac{-b\pm\sqrt{b^2-4k}}{2}`},
+   {say:'<b>Ejemplo:</b> \\(y\'\'+4y\'+3y=0\\) → \\(r^2+4r+3=(r+1)(r+3)=0\\) → \\(r=-1,\\,-3\\). Solución: \\(y=c_1e^{-t}+c_2e^{-3t}\\) (sobreamortiguado).',eq:R`y=c_1e^{-t}+c_2e^{-3t}`}]);
+
+  const v=viz($('#v-osc',root),'Simulador: la masa y el resorte');
+  const top=htmlEl('div',{style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px'});v.appendChild(top);
+  const g1=htmlEl('div'),g2=htmlEl('div');top.append(g1,g2);
+  const P=Plot(g1,{xmin:0,xmax:15,ymin:-3,ymax:3,xl:'t',yl:'y(t)',w:520,h:340});
+  const Q=Plot(g2,{xmin:-6,xmax:1,ymin:-4,ymax:4,xl:'Re (parte real)',yl:'Im',w:520,h:340,ny:4});
+  const sp=el('svg',{viewBox:'0 0 600 90',class:'spring'});sp.style.background='var(--plotbg)';sp.style.border='1px solid var(--line)';sp.style.borderRadius='10px';sp.style.marginTop='10px';v.appendChild(sp);
+  sp.innerHTML='<line x1="30" y1="10" x2="30" y2="80" stroke="var(--ax)" stroke-width="6"/><line x1="30" y1="80" x2="590" y2="80" stroke="var(--ax)" stroke-width="2"/><line x1="320" y1="14" x2="320" y2="76" stroke="var(--ax)" stroke-dasharray="4 4"/><polyline id="zig" fill="none" stroke="var(--fg)" stroke-width="3"/><rect id="mass" y="22" width="56" height="50" rx="6" fill="var(--or)" stroke="var(--fg)" stroke-width="2"/>';
+  const c1=row(v),c2=row(v);
+  const Bc=ctl(c1,{label:'b',min:0,max:6,step:0.05,value:0.4,dec:2,on:()=>draw()});
+  const Kc=ctl(c1,{label:'k',min:0.5,max:9,step:0.1,value:4,dec:1,on:()=>draw()});
+  const Yc=ctl(c2,{label:'y(0)',min:-2,max:2,step:0.1,value:1,dec:1,on:()=>draw()});
+  const Vc=ctl(c2,{label:'y′(0)',min:-4,max:4,step:0.1,value:0,dec:1,on:()=>draw()});
+  const bt=row(v);const crit=htmlEl('button',{type:'button',class:'btn sm sec'},'Poner en amortiguamiento crítico');const pp=htmlEl('button',{type:'button',class:'btn sm'},'Pausa');bt.append(crit,pp);
+  const ro=readout(v);
+  let fy=null,T=0,play=true,mk=null;
+  function solve(){
+    const b=Bc.get(),k=Kc.get(),y0=Yc.get(),v0=Vc.get(),D=b*b-4*k;
+    if(D>1e-4){const s=Math.sqrt(D),r1=(-b+s)/2,r2=(-b-s)/2,c1=(v0-r2*y0)/(r1-r2),c2=(r1*y0-v0)/(r1-r2);return {f:t=>c1*Math.exp(r1*t)+c2*Math.exp(r2*t),D,roots:[[r1,0],[r2,0]],type:'Sobreamortiguado'};}
+    if(D>=-1e-4){const r=-b/2;return {f:t=>(y0+(v0-r*y0)*t)*Math.exp(r*t),D,roots:[[r,0]],type:'Crítico'};}
+    const a=-b/2,be=Math.sqrt(-D)/2;return {f:t=>Math.exp(a*t)*(y0*Math.cos(be*t)+((v0-a*y0)/be)*Math.sin(be*t)),D,roots:[[a,be],[a,-be]],type:'Subamortiguado',a,be};
+  }
+  function draw(){
+    const s=solve();fy=s.f;P.clear();P.line(0,0,15,0,'cv m');P.fn(fy,'cv',0,15,500);
+    if(s.type==='Subamortiguado'){const A=Math.hypot(Yc.get(),(Vc.get()-s.a*Yc.get())/s.be);P.fn(t=>A*Math.exp(s.a*t),'cv m d',0,15);P.fn(t=>-A*Math.exp(s.a*t),'cv m d',0,15);}
+    mk=P.pt(0,Yc.get(),'pt b',6);
+    Q.clear();Q.line(0,-4,0,4,'cv m d');s.roots.forEach(r=>Q.pt(r[0],r[1],'pt',7));
+    Q.text(-5.9,3.6,'raíces de r² + b·r + k = 0','lb m');
+    const info=[{l:'b² − 4k',v:fmt(s.D,2)},{l:'Tipo',v:s.type,c:s.type==='Subamortiguado'?'bad':'ok'}];
+    if(s.type==='Subamortiguado')info.push({l:'Raíces',v:fmt(s.a,2)+' ± '+fmt(s.be,2)+'i'},{l:'Período',v:fmt(2*Math.PI/s.be,2)},{l:'Amplitud cae a la mitad en',v:fmt(Math.log(2)/(-s.a),2)});
+    else info.push({l:'Raíces',v:s.roots.map(r=>fmt(r[0],2)).join('  y  ')});
+    ro(info);upd();
+  }
+  function upd(){
+    if(!fy)return;const y=fy(T);
+    if(mk){mk.setAttribute('cx',P.sx(T));mk.setAttribute('cy',P.sy(clamp(y,-3,3)));}
+    const x=320+y*48,w=56;$('#mass',sp).setAttribute('x',x-w/2);
+    let pts='30,46 ';const left=x-w/2,n=14;for(let i=1;i<=n;i++){const px=30+(left-30)*i/(n+1);pts+=px+','+(46+(i%2?-14:14))+' ';}pts+=left+',46';
+    $('#zig',sp).setAttribute('points',pts);
+  }
+  crit.onclick=()=>{Bc.set(clamp(2*Math.sqrt(Kc.get()),0,6));draw();};
+  pp.onclick=()=>{play=!play;pp.textContent=play?'Pausa':'Reanudar';};
+  later.interval(()=>{if(!play)return;T+=0.04;if(T>15)T=0;upd();},40);
+  draw();
+},
+quiz:[
+ {q:R`Las raíces de \(r^2+4r+3=0\) son…`,opts:['−1 y −3','1 y 3','−2 ± i','2 y −2'],ans:0,why:R`\(r^2+4r+3=(r+1)(r+3)\). Raíces reales distintas y negativas: sobreamortiguado.`},
+ {q:R`Si las raíces son \(-1\pm2i\), la solución…`,opts:['crece sin límite','oscila con frecuencia 2 y se apaga como e^(−t)','no oscila','es constante'],ans:1,why:R`\(\alpha=-1\) → envolvente \(e^{-t}\) (se apaga); \(\beta=2\) → \(\cos2t,\sin2t\) (oscila con frecuencia 2).`},
+ {q:R`Si no hay fricción (\(b=0\)) y \(k>0\), el resorte…`,opts:['se detiene rápido','oscila para siempre','explota','no se mueve'],ans:1,why:R`Raíces \(\pm i\sqrt k\): puramente imaginarias, \(\alpha=0\): no hay decaimiento. Oscila indefinidamente.`},
+ {q:'¿Cuántas condiciones iniciales necesita una EDO de segundo orden?',opts:['0','1','2','3'],ans:2,why:'Dos constantes libres: posición inicial y velocidad inicial.'}
+]});
+
+/* ============ LECCIÓN 12: CASO DE IA ============ */
+function tabsHost(root,sel,defs){
+  const host=$(sel,root);const bar=htmlEl('div',{class:'tabs'});host.appendChild(bar);
+  const panes={},built={};
+  defs.forEach((d,i)=>{
+    const b=htmlEl('button',{type:'button'},d.l);bar.appendChild(b);
+    const p=htmlEl('div',{class:'tabpane'});p.hidden=true;host.appendChild(p);panes[d.id]=p;
+    b.onclick=()=>{
+      $$('button',bar).forEach(x=>x.classList.remove('on'));b.classList.add('on');
+      defs.forEach(e=>panes[e.id].hidden=e.id!==d.id);
+      if(!built[d.id]){built[d.id]=1;d.build(p);typeset(p);}
+    };
+    d._b=b;
+  });
+  defs[0]._b.click();
+}
+LESSONS.push({id:'ia',n:12,t:'Caso de IA: entrenar redes con ecuaciones diferenciales',sub:'Descenso de gradiente, ResNet y EMA',min:25,
+goals:['Ver el [[descenso]] de [[gradiente]] como el método de Euler aplicado a una EDO.','Entender por qué una red residual ([[resnet]]) es un Euler y qué es una [[neural_ode]].','Interpretar la media móvil exponencial ([[ema]]) como una EDO lineal de primer orden.'],
+html:R`
+<p class="lead">Todo lo que viste, con otra ropa, está dentro del entrenamiento de redes neuronales. Esta lección junta las piezas en tres escenas.</p>
+<table class="t"><tr><th>En IA</th><th>En ecuaciones diferenciales</th><th>Lección</th></tr>
+<tr><td>Actualizar pesos \(\theta\) con descenso de gradiente</td><td>Método de Euler para \(\theta'=-\nabla L(\theta)\)</td><td>9</td></tr>
+<tr><td>Tasa de aprendizaje \(\eta\)</td><td>El paso \(h\) (y su límite de estabilidad)</td><td>9</td></tr>
+<tr><td>Capas de una red residual</td><td>Pasos de Euler de \(h'=f(h)\)</td><td>9</td></tr>
+<tr><td>Media móvil de la pérdida o de los gradientes</td><td>EDO lineal \(y'+y/\tau=x/\tau\)</td><td>7</td></tr>
+<tr><td>Optimizador con momento</td><td>EDO de segundo orden con fricción</td><td>11</td></tr></table>
+<div id="tabs-ia"></div>
+${NOTA('ia','Tasa de aprendizaje decreciente','<p>Una receta común es \\(\\eta(t)=\\eta_0\\,e^{-t/\\tau}\\). Es justo la solución de la EDO \\(\\eta\'=-\\eta/\\tau\\) de la lección 2. Con \\(\\eta\\) grande al inicio avanzas rápido, y con \\(\\eta\\) pequeña al final afinas sin rebotar alrededor del mínimo. Otras recetas (por pasos, coseno) son variantes de la misma idea.</p>')}
+${NOTA('key','Moraleja','<p>Las EDO no son un tema aparte de la IA: son el lenguaje para razonar sobre <b>cuánto avanzar</b> (paso), <b>cuándo se rompe</b> (estabilidad), <b>cómo se suaviza</b> (EMA) y <b>qué hace una capa</b> (flujo continuo).</p>')}
+`,
+init(root){
+  tabsHost(root,'#tabs-ia',[
+  {id:'gd',l:'A · Descenso de gradiente',build(p){
+    p.appendChild(htmlEl('div',null,rich(R`
+    <h2>A. Entrenar = bajar una colina con pasos</h2>
+    <p>Tomemos una pérdida con forma de “valle alargado” en dos parámetros: \(L(x,y)=\tfrac12\,(x^2+\lambda y^2)\). Su gradiente es \((x,\lambda y)\). El descenso de gradiente actualiza \(\theta_{n+1}=\theta_n-\eta\,\nabla L(\theta_n)\), que es <b>Euler</b> aplicado a la EDO \(\theta'=-\nabla L(\theta)\) con paso \(h=\eta\). {{m:gd_euler|Ver la conexión}}</p>
+    <p>Aquí la EDO se resuelve exacta: \(x(t)=x_0e^{-t}\), \(y(t)=y_0e^{-\lambda t}\). Compara los pasos de la IA (naranja) con el flujo exacto (azul). <b>Haz clic en el mapa</b> para elegir el punto de partida.</p>`)));
+    const v=viz(p,'Simulador: descenso de gradiente en 2D');
+    const pl=htmlEl('div');v.appendChild(pl);
+    const c1=row(v);let st={x0:-2.5,y0:1.5,n:0};
+    const E=ctl(c1,{label:'η',min:0.01,max:0.35,step:0.01,value:0.15,dec:2,on:()=>{st.n=0;draw();}});
+    const Lm=ctl(c1,{label:'λ',min:1,max:15,step:1,value:10,dec:0,on:()=>{st.n=0;draw();}});
+    const bt=row(v);
+    const b1=htmlEl('button',{type:'button',class:'btn sm'},'Dar un paso'),b2=htmlEl('button',{type:'button',class:'btn sm sec'},'Dar 20 pasos'),b3=htmlEl('button',{type:'button',class:'btn sm sec'},'Reiniciar');
+    bt.append(b1,b2,b3);
+    const ro=readout(v);
+    const P=Plot(pl,{xmin:-3,xmax:3,ymin:-2,ymax:2,xl:'x',yl:'y',w:560,h:380});
+    P.pointer((tp,x,y)=>{if(tp==='down'||tp==='move'){st.x0=clamp(x,-2.9,2.9);st.y0=clamp(y,-1.9,1.9);st.n=0;draw();}});
+    function draw(){
+      const eta=E.get(),lam=Lm.get();P.clear();
+      [0.15,0.5,1.2,2.2,3.5,4.4].forEach(c=>{const pts=[];for(let i=0;i<=80;i++){const a=i/80*2*Math.PI;pts.push([Math.sqrt(2*c)*Math.cos(a),Math.sqrt(2*c/lam)*Math.sin(a)]);}P.path(pts,'cv m');});
+      const n=st.n,fx=1-eta,fy=1-eta*lam;
+      const g=[[st.x0,st.y0]];for(let i=0;i<n;i++){const q=g[i];g.push([q[0]*fx,q[1]*fy]);}
+      const T=Math.max(0.05,n*eta),fl=[];for(let i=0;i<=200;i++){const t=T*i/200;fl.push([st.x0*Math.exp(-t),st.y0*Math.exp(-lam*t)]);}
+      P.path(fl,'cv b');P.path(g,'cv');g.forEach((q,i)=>P.pt(q[0],q[1],i===0?'pt k':'pt',i===0?6:3.5));
+      P.pt(0,0,'pt g',5);P.text(0.1,0.12,'mínimo','lb g','start',4,0);
+      const q=g[g.length-1],Lv=0.5*(q[0]*q[0]+lam*q[1]*q[1]);
+      const stable=Math.abs(fy)<1;
+      ro([{l:'Paso',v:n},{l:'Pérdida L',v:isFinite(Lv)&&Lv<1e6?fmt(Lv,4):'∞ (explota)',c:stable?'ok':'bad'},{l:'Factor en x',v:fmt(fx,2)},{l:'Factor en y',v:fmt(fy,2),c:stable?'ok':'bad'},{l:'Límite 2/λ',v:fmt(2/lam,3)},{l:'Resultado',v:stable?(fy<0?'converge rebotando':'converge'):'DIVERGE',c:stable?'ok':'bad'}]);
+      b1.disabled=n>=400;
+    }
+    b1.onclick=()=>{st.n++;draw();};b2.onclick=()=>{st.n=Math.min(400,st.n+20);draw();};b3.onclick=()=>{st.n=0;draw();};
+    draw();
+    p.appendChild(htmlEl('div',null,rich(R`
+    <p class="hint">Sube λ (valle más estrecho) o sube η hasta pasar de \(2/\lambda\): los pasos rebotan de pared a pared y, al cruzar el límite, se disparan. Es el mismo criterio de estabilidad de \(y'=-10y\) en la lección 9.</p>`)));
+  }},
+  {id:'res',l:'B · ResNet ≈ Euler',build(p){
+    p.appendChild(htmlEl('div',null,rich(R`
+    <h2>B. Una red residual es un Euler</h2>
+    <p>Una capa residual calcula \(h_{l+1}=h_l+f(h_l)\). Compárala con Euler: \(y_{n+1}=y_n+h\,f(y_n)\). Son lo mismo con \(h=1\). Si en lugar de unas pocas capas grandes usas muchísimas capas pequeñas, en el límite el estado \(h(t)\) obedece una EDO \(h'=f(h)\): eso es una {{m:neural_ode|<b>Neural ODE</b>}}… o al menos su idea.</p>
+    <p>Probemos con una “red” lineal \(f(h)=Ah\), con \(A=\begin{pmatrix}-0{,}15&-1\\1&-0{,}15\end{pmatrix}\) (rota y encoge). La EDO se resuelve exacta hasta \(T=3\). Cambia el número de capas \(L\): cada capa avanza un paso de tamaño \(T/L\).</p>`)));
+    const v=viz(p,'Simulador: capas residuales vs flujo exacto');
+    const pl=htmlEl('div');v.appendChild(pl);
+    const c1=row(v);const Lc=ctl(c1,{label:'Capas L',min:1,max:40,step:1,value:3,dec:0,on:()=>draw()});
+    const ro=readout(v);
+    const P=Plot(pl,{xmin:-1.6,xmax:1.6,ymin:-1.2,ymax:1.2,xl:'h₁',yl:'h₂',w:560,h:380});
+    const T=3,a=-0.15,N=24,pts0=[];for(let i=0;i<N;i++){const t=i/N*2*Math.PI;pts0.push([1.1*Math.cos(t),0.6*Math.sin(t)]);}
+    const ex=(q,t)=>{const s=Math.exp(a*t),c=Math.cos(t),sn=Math.sin(t);return [s*(q[0]*c-q[1]*sn),s*(q[0]*sn+q[1]*c)];};
+    function draw(){
+      const L=Lc.get(),h=T/L;P.clear();
+      const fin=[],res=[];let tr=[pts0[0]];
+      pts0.forEach((q,i)=>{let u=[q[0],q[1]];for(let l=0;l<L;l++){const du=[a*u[0]-u[1],u[0]+a*u[1]];u=[u[0]+h*du[0],u[1]+h*du[1]];if(i===0)tr.push(u);}res.push(u);fin.push(ex(q,T));});
+      const loop=arr=>arr.concat([arr[0]]);
+      P.path(loop(pts0),'cv m');
+      const sp=[];for(let i=0;i<=120;i++)sp.push(ex(pts0[0],T*i/120));P.path(sp,'cv b d');
+      P.path(loop(fin),'cv b');P.path(loop(res),'cv');
+      tr.forEach(q=>P.pt(q[0],q[1],'pt',3));
+      fin.forEach((q,i)=>P.line(q[0],q[1],res[i][0],res[i][1],'cv r d'));
+      P.pt(pts0[0][0],pts0[0][1],'pt k',6);
+      P.text(-1.55,1.08,'gris: entrada · azul: flujo exacto · naranja: L capas','lb m','start',0,0);
+      let err=0;fin.forEach((q,i)=>err+=Math.hypot(q[0]-res[i][0],q[1]-res[i][1]));err/=N;
+      const g=Math.hypot(1+a*h,h),eg=Math.exp(a*h);
+      ro([{l:'Capas L',v:L},{l:'Tamaño de paso T/L',v:fmt(h,3)},{l:'Error medio',v:fmt(err,4),c:err<0.05?'ok':'bad'},{l:'Radio tras un paso',v:fmt(g,3)+' (real: '+fmt(eg,3)+')'}]);
+    }
+    draw();
+    p.appendChild(htmlEl('div',null,rich(R`
+    <p class="hint">Con pocas capas, Euler se “sale” de la espiral (el radio por paso es mayor que el real), igual que un paso grande en la lección 9. Con muchas capas, la red tiende al flujo exacto. Las Neural ODEs llevan esto al extremo: definen \(f\) con una red y usan un resolvedor numérico (a menudo adaptativo) en lugar de capas fijas.</p>`)));
+  }},
+  {id:'ema',l:'C · Suavizar la pérdida (EMA)',build(p){
+    p.appendChild(htmlEl('div',null,rich(R`
+    <h2>C. La media móvil exponencial es una EDO</h2>
+    <p>Al entrenar, la pérdida por lote es ruidosa. Se suaviza con \(\bar y_n=(1-\alpha)\,\bar y_{n-1}+\alpha\,x_n\). Esa es la discretización de \(y'=(x-y)/\tau\): un sistema que <b>persigue</b> su entrada (lección 7), con \(\alpha=h/\tau\). {{m:ema_d|Ver la derivación}} (Adam usa el mismo filtro para el gradiente con \(\beta_1=0{,}9\), es decir \(\alpha=0{,}1\).)</p>`)));
+    const v=viz(p,'Simulador: suavizar una pérdida ruidosa');
+    const pl=htmlEl('div');v.appendChild(pl);
+    const c1=row(v);const Ac=ctl(c1,{label:'α',min:0.02,max:1,step:0.01,value:0.1,dec:2,on:()=>draw()});
+    const ro=readout(v);
+    const NN=150;let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+    const truth=[],raw=[];for(let t=0;t<NN;t++){const tr=0.25+1.75*Math.exp(-t/45);truth.push(tr);raw.push(tr+(rnd()-0.5)*0.9);}
+    const P=Plot(pl,{xmin:0,xmax:NN,ymin:0,ymax:2.4,xl:'paso de entrenamiento',yl:'pérdida',w:600,h:360});
+    function draw(){
+      const al=Ac.get();P.clear();
+      const em=[raw[0]];for(let t=1;t<NN;t++)em.push((1-al)*em[t-1]+al*raw[t]);
+      P.path(raw.map((y,t)=>[t,y]),'cv m');P.path(truth.map((y,t)=>[t,y]),'cv k d');P.path(em.map((y,t)=>[t,y]),'cv');
+      P.text(NN*0.45,2.25,'gris: ruidosa · negro: real · naranja: EMA','lb m','start',0,0);
+      const rm=a=>{let s=0,c=0;for(let t=20;t<NN;t++){s+=(a[t]-truth[t])**2;c++;}return Math.sqrt(s/c);};
+      const er=rm(raw),ee=rm(em);
+      ro([{l:'α',v:fmt(al,2)},{l:'τ ≈ 1/α',v:fmt(1/al,1)+' pasos'},{l:'Retraso ≈ (1−α)/α',v:fmt((1-al)/al,1)+' pasos'},{l:'Error de la ruidosa',v:fmt(er,3)},{l:'Error de la EMA',v:fmt(ee,3),c:ee<er?'ok':'bad'}]);
+    }
+    draw();
+    p.appendChild(htmlEl('div',null,rich(R`
+    <p class="hint">α pequeña (τ grande) quita ruido pero llega tarde; α grande sigue de cerca pero deja pasar el ruido. Hay un punto intermedio con el menor error: es el mismo equilibrio entre rapidez y suavidad que verás en cualquier filtro o controlador.</p>`)));
+  }}]);
+},
+quiz:[
+ {q:R`Descenso de gradiente con tasa \(\eta\) es el método de Euler aplicado a…`,opts:[R`\(\theta'=\nabla L(\theta)\)`,R`\(\theta'=-\nabla L(\theta)\) con paso \(h=\eta\)`,R`\(\theta''=-L(\theta)\)`,'una EDO en derivadas parciales'],ans:1,why:R`\(\theta_{n+1}=\theta_n-\eta\nabla L(\theta_n)\) es Euler para el flujo del gradiente \(\theta'=-\nabla L\), con \(h=\eta\).`},
+ {q:R`Con \(L=\tfrac12\lambda\theta^2\) y \(\lambda=10\), el descenso de gradiente converge si…`,opts:[R`\(\eta<0{,}2\)`,R`\(\eta<2\)`,R`\(\eta>0{,}2\)`,'siempre'],ans:0,why:R`El factor por paso es \(1-\eta\lambda\); converge si \(|1-10\eta|<1\), o sea \(\eta<2/\lambda=0{,}2\).`},
+ {q:R`Una capa residual \(h_{l+1}=h_l+f(h_l)\) equivale a…`,opts:['Un paso de Euler con h = 1','Un paso de RK4','Una integral','Una derivada parcial'],ans:0,why:R`Es \(y_{n+1}=y_n+h f(y_n)\) con \(h=1\).`},
+ {q:'En la EMA, un α más pequeño produce…',opts:['más ruido y menos retraso','menos ruido y más retraso','la misma curva','una curva exacta'],ans:1,why:R`\(\tau\approx1/\alpha\) crece: promedia más pasos (suaviza) pero responde más tarde.`}
+]});
+
+/* ============ LECCIÓN 13: CIERRE ============ */
+const TREE={
+ q1:{q:R`¿Puedes escribirla como \(y'=g(t)\,h(y)\), es decir, separar lo de \(t\) y lo de \(y\)?`,y:'sep',n:'q2'},
+ q2:{q:R`¿Es lineal de primer orden: \(y'+p(t)\,y=q(t)\)?`,y:'lin',n:'q3'},
+ q3:{q:R`¿Es autónoma (\(t\) no aparece) y solo te interesa el comportamiento a largo plazo?`,y:'aut',n:'q4'},
+ q4:{q:R`¿Es de segundo orden con coeficientes constantes, \(y''+b\,y'+k\,y=0\)?`,y:'seg',n:'num'},
+ sep:{r:'Variables separables',t:R`Pasa todo lo de \(y\) a un lado y lo de \(t\) al otro, integra ambos y despeja (con la constante \(C\)).`,l:'separables'},
+ lin:{r:'Factor integrante',t:R`Pásala a forma estándar, calcula \(\mu=e^{\int p\,dt}\), multiplica y reconoce \((\mu y)'\).`,l:'lineales'},
+ aut:{r:'Equilibrios y línea de fase',t:R`Resuelve \(f(y)=0\) para los equilibrios y mira el signo de \(f\) entre ellos para saber cuáles son estables.`,l:'modelos'},
+ seg:{r:'Ecuación característica',t:R`Sustituye \(e^{rt}\), resuelve \(r^2+br+k=0\) y arma la solución según el discriminante.`,l:'segundo'},
+ num:{r:'Método numérico (o sistema)',t:R`Si nada de lo anterior aplica, usa Euler/RK4 con un paso pequeño y comprueba la estabilidad. Si hay varias magnitudes acopladas, es un sistema.`,l:'numericos'}
+};
+const EXAM=[
+ {l:'separables',q:R`La solución general de \(y'=3y\) es…`,opts:[R`\(y=Ce^{3t}\)`,R`\(y=3e^{Ct}\)`,R`\(y=Ct^3\)`,R`\(y=e^{3t}+C\)`],ans:0,why:R`Separando: \(dy/y=3\,dt\) → \(\ln|y|=3t+C\) → \(y=Ce^{3t}\).`},
+ {l:'clasif',q:R`El orden de \(t^2y''+y'=\sin t\) es…`,opts:['1','2','3','No tiene'],ans:1,why:'El orden es el de la derivada más alta: y″ → 2.'},
+ {l:'campos',q:R`En el campo de direcciones de \(y'=t-y\), la pendiente en el punto \((1,0)\) es…`,opts:['−1','0','2','1'],ans:3,why:R`\(y'=t-y=1-0=1\).`},
+ {l:'lineales',q:R`El factor integrante de \(y'+2y=t\) es…`,opts:[R`\(e^{t}\)`,R`\(e^{2t}\)`,R`\(e^{-2t}\)`,R`\(2t\)`],ans:1,why:R`\(\mu=e^{\int2\,dt}=e^{2t}\).`},
+ {l:'modelos',q:R`En \(P'=rP(1-P/K)\) con \(r,K>0\), el equilibrio estable es…`,opts:['P = 0','P = K','P = rK','no hay'],ans:1,why:R`Cerca de \(0\) la población crece (inestable); cerca de \(K\) crece si está debajo y decrece si está arriba (estable).`},
+ {l:'numericos',q:R`Euler para \(y'=2y\), \(y(0)=1\), \(h=0{,}1\) da \(y(0{,}1)\approx\)…`,opts:['1,1','1,2','1,22','0,8'],ans:1,why:R`\(y_1=1+0{,}1\cdot2\cdot1=1{,}2\) (la exacta es \(e^{0{,}2}\approx1{,}221\)).`},
+ {l:'soluciones',q:R`\(y'=3y^{2/3}\), \(y(0)=0\) tiene varias soluciones. Esto ocurre porque…`,opts:[R`\(f\) no es continua`,R`\(\partial f/\partial y\) no es continua en \(y=0\)`,'la ecuación es lineal','el paso es muy grande'],ans:1,why:R`El teorema de unicidad pide \(f\) y \(\partial f/\partial y\) continuas; aquí \(\partial f/\partial y=2y^{-1/3}\) no lo es en 0.`},
+ {l:'sistemas',q:R`En SIR con \(\beta=0{,}5\) y \(\gamma=0{,}25\), \(R_0=\)…`,opts:['0,5','1','2','0,125'],ans:2,why:R`\(R_0=\beta/\gamma=2\).`},
+ {l:'segundo',q:R`Si las raíces características son \(-2\pm3i\), la solución…`,opts:['crece oscilando','oscila con frecuencia 3 y se apaga como e^(−2t)','decae sin oscilar','es constante'],ans:1,why:R`\(\alpha=-2<0\) → decae; \(\beta=3\) → oscila con frecuencia 3.`},
+ {l:'ia',q:R`El descenso de gradiente se vuelve inestable cuando la tasa de aprendizaje…`,opts:['es muy pequeña',R`supera \(2/\lambda\)`,'es igual a 0',R`es menor que \(1/\lambda\)`],ans:1,why:R`El factor por paso \(1-\eta\lambda\) tiene módulo mayor que 1 si \(\eta>2/\lambda\).`}
+];
+LESSONS.push({id:'cierre',n:13,t:'Cierre: ¿qué método uso? y examen final',sub:'Árbol de decisión, examen y glosario',min:25,
+goals:['Elegir el método según la forma de la ecuación.','Medir lo aprendido con un examen de 10 preguntas.','Consultar el glosario completo cuando lo necesites.'],
+html:R`
+<h2>13.1 ¿Qué método uso?</h2>
+<p>Piensa una ecuación y responde las preguntas en orden. El árbol te dirá con qué técnica empezar y en qué lección está.</p>
+<div id="tree"></div>
+<table class="t"><tr><th>Ecuación</th><th>Método</th></tr>
+<tr><td>\(y'=ty\)</td><td>Separable → \(y=Ce^{t^2/2}\)</td></tr>
+<tr><td>\(y'+y=t\)</td><td>Lineal → factor integrante \(e^t\)</td></tr>
+<tr><td>\(P'=rP(1-P/K)\)</td><td>Autónoma → equilibrios \(0\) y \(K\) (también es separable)</td></tr>
+<tr><td>\(y''+4y'+3y=0\)</td><td>Característica → raíces \(-1,-3\)</td></tr>
+<tr><td>\(y'=\sin(ty)\)</td><td>Sin fórmula → numérico</td></tr></table>
+<h2>13.2 Examen final</h2>
+<p>Responde las 10 preguntas y pulsa <b>Calificar</b>. Te diré qué lecciones repasar según tus fallos.</p>
+<div id="exam"></div>
+<h2>13.3 Glosario</h2>
+<input class="srch" id="gsearch" type="search" placeholder="Buscar un término: derivada, paso, equilibrio…" aria-label="Buscar en el glosario">
+<dl class="gl" id="glist"></dl>
+<h2>13.4 Resumen y siguientes pasos</h2>
+<ul>
+<li><b>Una EDO</b> relaciona una función con sus derivadas; resolverla es hallar la función. La solución general tiene constantes que fijan las condiciones iniciales.</li>
+<li><b>Primer orden:</b> separables, lineales (factor integrante), y el campo de direcciones para ver sin resolver.</li>
+<li><b>Modelos:</b> enfriamiento, crecimiento logístico, epidemias (sistemas).</li>
+<li><b>Segundo orden:</b> ecuación característica y los tres comportamientos.</li>
+<li><b>Numérico:</b> Euler, Heun, RK4, y la estabilidad del paso.</li>
+<li><b>IA:</b> descenso de gradiente, ResNet/Neural ODE, EMA.</li>
+</ul>
+<p>Para seguir: transformada de Laplace, sistemas lineales con matrices (valores propios y planos de fase), estabilidad de Lyapunov, ecuaciones en derivadas parciales y, en IA, Neural ODEs con resolvedores adaptativos.</p>
+`,
+init(root){
+  /* árbol */
+  const th=$('#tree',root);th.className='tree';
+  let path=[];
+  function show(id){
+    const nd=TREE[id];th.innerHTML='';
+    if(path.length)th.appendChild(htmlEl('div',{class:'crumbs'},path.map(p=>`<span>${p}</span>`).join('')));
+    if(nd.q){
+      th.appendChild(htmlEl('div',{class:'tq'},rich(nd.q)));
+      const r=row(th);
+      const y=htmlEl('button',{type:'button',class:'btn sm'},'Sí'),n=htmlEl('button',{type:'button',class:'btn sm sec'},'No');
+      y.onclick=()=>{path.push('Sí: '+nd.q.replace(/\\\(|\\\)/g,'').slice(0,24)+'…');show(nd.y);};
+      n.onclick=()=>{path.push('No');show(nd.n);};r.append(y,n);
+    }else{
+      th.appendChild(htmlEl('div',{class:'leaf'},`<b>${nd.r}</b><p style="margin:6px 0 8px">${rich(nd.t)}</p><a class="btn sm" href="#${nd.l}">Ir a la lección</a>`));
+      const r=row(th);const b=htmlEl('button',{type:'button',class:'btn sm sec'},'Empezar de nuevo');b.onclick=()=>{path=[];show('q1');};r.appendChild(b);
+    }
+    typeset(th);
+  }
+  path=[];show('q1');
+
+  /* examen */
+  const ex=$('#exam',root);ex.className='quiz';
+  const ans=new Array(EXAM.length).fill(-1),btns=[],qs=[];
+  EXAM.forEach((it,qi)=>{
+    const q=htmlEl('div',{class:'qq'});q.innerHTML=`<div class="qt">${qi+1}. ${rich(it.q)}</div>`;
+    btns[qi]=it.opts.map((o,oi)=>{const b=htmlEl('button',{type:'button',class:'op'},rich(o));b.onclick=()=>{if(ex.dataset.done)return;ans[qi]=oi;btns[qi].forEach((x,j)=>x.classList.toggle('sel',j===oi));};q.appendChild(b);return b;});
+    qs[qi]=q;ex.appendChild(q);
+  });
+  const act=row(ex);const go=htmlEl('button',{type:'button',class:'btn'},'Calificar'),rs=htmlEl('button',{type:'button',class:'btn sec'},'Reintentar');rs.hidden=true;act.append(go,rs);
+  const res=htmlEl('div',{class:'score'});ex.appendChild(res);
+  go.onclick=()=>{
+    const un=ans.filter(a=>a<0).length;
+    if(un){res.textContent='Te faltan '+un+' pregunta'+(un>1?'s':'')+' por responder.';return;}
+    ex.dataset.done='1';let ok=0;const bad=new Set();
+    EXAM.forEach((it,qi)=>{
+      const good=ans[qi]===it.ans;if(good)ok++;else bad.add(it.l);
+      btns[qi].forEach(b=>b.disabled=true);
+      btns[qi][it.ans].classList.add('ok');if(!good)btns[qi][ans[qi]].classList.add('no');
+      qs[qi].appendChild(htmlEl('div',{class:'fb'},`<b>${good?'¡Correcto!':'Repasa la lección «'+LESSONS.find(l=>l.id===it.l).t+'».'}</b> ${rich(it.why)}`));
+      typeset(qs[qi]);
+    });
+    let msg=`Resultado: ${ok} de ${EXAM.length}. `;
+    if(ok===EXAM.length)msg+='¡Perfecto! Dominas el curso.';else if(ok>=8)msg+='Muy bien. Repasa solo lo marcado.';else if(ok>=6)msg+='Vas bien, pero conviene repasar.';else msg+='Vuelve a recorrer las lecciones marcadas con calma.';
+    res.innerHTML=msg+(bad.size?'<div style="font-weight:400;margin-top:6px">Para repasar: '+[...bad].map(id=>`<a href="#${id}">${LESSONS.find(l=>l.id===id).n}. ${LESSONS.find(l=>l.id===id).t}</a>`).join(' · ')+'</div>':'');
+    go.hidden=true;rs.hidden=false;
+  };
+  rs.onclick=()=>{delete ex.dataset.done;ans.fill(-1);btns.forEach(a=>a.forEach(b=>{b.disabled=false;b.classList.remove('sel','ok','no');}));$$('.fb',ex).forEach(f=>f.remove());res.textContent='';go.hidden=false;rs.hidden=true;};
+  typeset(ex);
+
+  /* glosario */
+  const gl=$('#glist',root),inp=$('#gsearch',root);
+  const keys=Object.keys(G).sort((a,b)=>G[a].t.localeCompare(G[b].t,'es'));
+  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  function fill(){
+    const q=norm(inp.value.trim());
+    const list=keys.filter(k=>!q||norm(G[k].t).includes(q)||norm(G[k].d).includes(q));
+    gl.innerHTML=list.length?list.map(k=>`<dt>${G[k].t}</dt><dd>${rich(G[k].d)}</dd>`).join(''):'<dd>No hay resultados.</dd>';
+    typeset(gl);
+  }
+  inp.oninput=fill;fill();
+},
+quiz:null});
+
+
+boot();
+</script>
+</body></html>
